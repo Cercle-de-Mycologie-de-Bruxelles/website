@@ -50,6 +50,11 @@
                     @yield('instruction')
                 </p>
             @endif
+            @hasSection('signal')
+                <p class="comment">
+                    @yield('signal')
+                </p>
+            @endif
         </section>
         <section id="choices">
             <div>
