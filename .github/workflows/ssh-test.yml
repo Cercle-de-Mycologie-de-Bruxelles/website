@@ -33,6 +33,7 @@ jobs:
           SSH_HOST: ${{ vars.SSH_HOST }}
           SSH_PORT: ${{ vars.SSH_PORT }}
           SSH_USER: ${{ vars.SSH_USER }}
+          DB_HOST: ${{ vars.DB_HOST }}
           DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
           WEBROOT: ${{ vars.WEBROOT }}
           PHP_BIN: ${{ vars.PHP_BIN }}
@@ -42,6 +43,7 @@ jobs:
           : "${SSH_HOST:?Missing SSH_HOST}"
           : "${SSH_PORT:?Missing SSH_PORT}"
           : "${SSH_USER:?Missing SSH_USER}"
+          : "${DB_HOST:?Missing DB_HOST}"
           : "${DEPLOY_BASE:?Missing DEPLOY_BASE}"
           : "${WEBROOT:?Missing WEBROOT}"
           : "${PHP_BIN:?Missing PHP_BIN}"
@@ -54,12 +56,13 @@ jobs:
             -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile=~/.ssh/known_hosts \
             "$SSH_USER@$SSH_HOST" \
-            sh -s -- "$DEPLOY_BASE" "$WEBROOT" "$PHP_BIN" <<'REMOTE'
+            sh -s -- "$DEPLOY_BASE" "$WEBROOT" "$PHP_BIN" "$DB_HOST" <<'REMOTE'
           set -eu
 
           DEPLOY_BASE="$1"
           WEBROOT="$2"
           PHP_BIN="$3"
+          DB_HOST="$4"
 
           echo "Checking deployment directories..."
 
@@ -76,5 +79,10 @@ jobs:
           "$PHP_BIN" -v | head -n 1
 
           echo "SSH test successful."
+          
+          : "${DB_HOST:?DB_HOST absent}"
+  
+          echo "Database host successfully transmitted."
+          
           echo "All expected directories are accessible."
           REMOTE
