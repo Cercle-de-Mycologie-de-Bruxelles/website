@@ -71,7 +71,7 @@ jobs:
             "IFS= read -r DB_PASSWORD || exit 1
              export DB_PASSWORD
              export DEPLOY_BASE='$DEPLOY_BASE'
-             export MYSQL_HOST='$DB_HOST'
+             export DB_HOST='$DB_HOST'
              export PHP_BIN='$PHP_BIN'
              export AUTOLOAD='$LEGACY_AUTOLOAD'
              bash '$DEPLOY_BASE/backup-database.sh'"
