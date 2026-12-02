@@ -60,6 +60,7 @@ jobs:
           echo "Starting remote database backup..."
 
           printf '%s\n' "$DB_PASSWORD" | ssh \
+            -4 \
             -T \
             -p "$SSH_PORT" \
             -i "$HOME/.ssh/id_ed25519" \
