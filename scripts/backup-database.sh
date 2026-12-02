@@ -67,7 +67,7 @@ trap cleanup EXIT
 export MYSQL_PWD="$DB_PASSWORD"
 unset DB_PASSWORD
 
-echo "Backing up database: $DB_DATABASE"
+echo "Starting database backup..."
 
 mysqldump \
     --host="$DB_HOST" \
@@ -94,7 +94,7 @@ trap - EXIT
 
 chmod 600 "$FINAL_FILE"
 
-echo "Backup successfully validated: $FINAL_FILE"
+echo "Backup successfully validated: $(basename "$FINAL_FILE")"
 
 # Retain only the most recent backups
 mapfile -t OLD_BACKUPS < <(
