@@ -53,6 +53,28 @@ jobs:
           echo "Frontend build completed successfully."
           find public/build -maxdepth 2 -type f | sort
 
+      - name: Upload frontend assets
+        env:
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+          WEBROOT: ${{ vars.WEBROOT }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+        run: |
+          SSH_COMMAND="ssh -4 -p $SSH_PORT -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+
+          rsync -az \
+            -e "$SSH_COMMAND" \
+            public/build/assets/ \
+            "$SSH_USER@$SSH_HOST:$WEBROOT/build/assets/"
+
+          rsync -az \
+            -e "$SSH_COMMAND" \
+            public/build/manifest.json \
+            "$SSH_USER@$SSH_HOST:$WEBROOT/build/manifest.json"
+
+          echo "Frontend assets successfully uploaded."
+
       - name: Transfer release files
         shell: bash
         env:
