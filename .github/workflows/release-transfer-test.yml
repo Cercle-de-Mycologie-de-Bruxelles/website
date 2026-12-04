@@ -34,6 +34,25 @@ jobs:
           chmod 600 "$HOME/.ssh/id_ed25519"
           chmod 600 "$HOME/.ssh/known_hosts"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Verify frontend build
+        run: |
+          test -s public/build/manifest.json
+          test -d public/build/assets
+          echo "Frontend build completed successfully."
+          find public/build -maxdepth 2 -type f | sort
+
       - name: Transfer release files
         shell: bash
         env:
