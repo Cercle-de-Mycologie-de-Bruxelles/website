@@ -68,6 +68,7 @@ jobs:
           echo "Transferring Laravel application files..."
 
           rsync -az \
+            --exclude='/bootstrap/cache/' \
             --filter='+ /app/***' \
             --filter='+ /artisan' \
             --filter='+ /bootstrap/***' \
@@ -86,3 +87,44 @@ jobs:
 
           echo "Release transfer completed."
           echo "Release ID: $RELEASE_ID"
+
+      - name: Prepare Laravel release
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+          WEBROOT: ${{ vars.WEBROOT }}
+          PHP_BIN: ${{ vars.PHP_BIN }}
+        run: |
+          set -euo pipefail
+
+          : "${SSH_HOST:?SSH_HOST is required}"
+          : "${SSH_PORT:?SSH_PORT is required}"
+          : "${SSH_USER:?SSH_USER is required}"
+          : "${DEPLOY_BASE:?DEPLOY_BASE is required}"
+          : "${WEBROOT:?WEBROOT is required}"
+          : "${PHP_BIN:?PHP_BIN is required}"
+
+          for value in "$DEPLOY_BASE" "$WEBROOT" "$PHP_BIN"; do
+            if [[ ! "$value" =~ ^[A-Za-z0-9_./-]+$ ]]; then
+              echo "ERROR: Invalid configuration value." >&2
+              exit 1
+            fi
+          done
+
+          RELEASE_ID="test-${GITHUB_SHA:0:12}-${GITHUB_RUN_ID}"
+
+          echo "Preparing Laravel release..."
+
+          ssh -4 -T \
+            -p "$SSH_PORT" \
+            -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$SSH_USER@$SSH_HOST" \
+            "DEPLOY_BASE='$DEPLOY_BASE' WEBROOT='$WEBROOT' RELEASE_ID='$RELEASE_ID' PHP_BIN='$PHP_BIN' bash '$DEPLOY_BASE/deploy-release.sh'"
+
+          echo "Laravel release preparation completed."
