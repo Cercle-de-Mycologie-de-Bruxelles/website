@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
 
@@ -52,6 +52,8 @@ jobs:
           RELEASE_ID="test-${GITHUB_SHA:0:12}-${GITHUB_RUN_ID}"
           RELEASE_DIR="$DEPLOY_BASE/releases/$RELEASE_ID"
 
+          SSH_COMMAND="ssh -4 -p $SSH_PORT -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+
           echo "Creating release directory..."
 
           ssh -4 -T \
@@ -63,22 +65,22 @@ jobs:
             "$SSH_USER@$SSH_HOST" \
             "mkdir -p '$RELEASE_DIR'"
 
-          echo "Transferring application files..."
+          echo "Transferring Laravel application files..."
 
           rsync -az \
-            --exclude='.env' \
-            --exclude='.env.*' \
-            --exclude='storage/' \
-            --exclude='vendor/' \
-            --exclude='node_modules/' \
-            --exclude='public/build/' \
-            --exclude='public/hot' \
-            --exclude='public/storage' \
-            --exclude='bootstrap/cache/' \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='scripts/' \
-            -e "ssh -4 -p $SSH_PORT -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            --filter='+ /app/***' \
+            --filter='+ /artisan' \
+            --filter='+ /bootstrap/***' \
+            --filter='+ /composer.json' \
+            --filter='+ /composer.lock' \
+            --filter='+ /config/***' \
+            --filter='+ /database/***' \
+            --filter='+ /lang/***' \
+            --filter='+ /resources/' \
+            --filter='+ /resources/views/***' \
+            --filter='+ /routes/***' \
+            --filter='- *' \
+            -e "$SSH_COMMAND" \
             ./ \
             "$SSH_USER@$SSH_HOST:$RELEASE_DIR/"
 
