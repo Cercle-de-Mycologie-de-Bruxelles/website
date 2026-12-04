@@ -50,12 +50,14 @@ if [[ ! -f "$SHARED_DIR/.env" ||
     exit 1
 fi
 
-# Acquire deployment lock
-exec 9>"$LOCK_FILE"
+# Acquire deployment lock unless already held by the deployment orchestrator.
+if [[ "${DEPLOY_LOCK_HELD:-0}" != "1" ]]; then
+    exec 9>"$LOCK_FILE"
 
-if ! flock -n 9; then
-    echo "ERROR: Another deployment is already running." >&2
-    exit 1
+    if ! flock -n 9; then
+        echo "ERROR: Another deployment is already running." >&2
+        exit 1
+    fi
 fi
 
 # Create or validate a symbolic link
