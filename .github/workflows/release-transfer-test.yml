@@ -1,0 +1,86 @@
+name: Test release transfer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    name: Transfer application files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Configure SSH
+        shell: bash
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/id_ed25519"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Transfer release files
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          set -euo pipefail
+
+          : "${SSH_HOST:?SSH_HOST is required}"
+          : "${SSH_PORT:?SSH_PORT is required}"
+          : "${SSH_USER:?SSH_USER is required}"
+          : "${DEPLOY_BASE:?DEPLOY_BASE is required}"
+
+          RELEASE_ID="test-${GITHUB_SHA:0:12}-${GITHUB_RUN_ID}"
+          RELEASE_DIR="$DEPLOY_BASE/releases/$RELEASE_ID"
+
+          echo "Creating release directory..."
+
+          ssh -4 -T \
+            -p "$SSH_PORT" \
+            -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$SSH_USER@$SSH_HOST" \
+            "mkdir -p '$RELEASE_DIR'"
+
+          echo "Transferring application files..."
+
+          rsync -az \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='storage/' \
+            --exclude='vendor/' \
+            --exclude='node_modules/' \
+            --exclude='public/build/' \
+            --exclude='public/hot' \
+            --exclude='public/storage' \
+            --exclude='bootstrap/cache/' \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='scripts/' \
+            -e "ssh -4 -p $SSH_PORT -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            ./ \
+            "$SSH_USER@$SSH_HOST:$RELEASE_DIR/"
+
+          echo "Release transfer completed."
+          echo "Release ID: $RELEASE_ID"
