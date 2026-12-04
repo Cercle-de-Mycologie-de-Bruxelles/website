@@ -75,6 +75,43 @@ jobs:
 
           echo "Frontend assets successfully uploaded."
 
+      - name: Stage public directories
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          RELEASE_ID="test-${GITHUB_SHA:0:12}-${GITHUB_RUN_ID}"
+          STAGING_DIR="$DEPLOY_BASE/staging/$RELEASE_ID/public-assets"
+
+          SSH_COMMAND="ssh -4 -p $SSH_PORT -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+
+          ssh -4 -p "$SSH_PORT" \
+            -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$SSH_USER@$SSH_HOST" \
+            "mkdir -p '$STAGING_DIR/assets' '$STAGING_DIR/excursions' '$STAGING_DIR/images' '$STAGING_DIR/private' '$STAGING_DIR/ressources'"
+
+          for DIRECTORY in assets excursions images private ressources; do
+            rsync -az --delete \
+              -e "$SSH_COMMAND" \
+              "public/$DIRECTORY/" \
+              "$SSH_USER@$SSH_HOST:$STAGING_DIR/$DIRECTORY/"
+          done
+
+          echo "Public directories successfully staged."
+
+          ssh -4 -p "$SSH_PORT" \
+            -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$SSH_USER@$SSH_HOST" \
+            "du -sh '$STAGING_DIR' && find '$STAGING_DIR' -type f | wc -l"
+
       - name: Transfer release files
         shell: bash
         env:
