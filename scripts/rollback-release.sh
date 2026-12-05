@@ -49,14 +49,14 @@ show_releases() {
     echo "* Active release"
 }
 
-if [[ "${1:-}" == "--list" ]]; then
+if [[ "${1:-}" == "--list" || "${1:-}" == "-l" ]]; then
     [[ $# -eq 1 ]] || error "Unexpected arguments."
     [[ -d "$RELEASES" ]] || error "Releases directory not found."
     show_releases
     exit 0
 fi
 
-[[ $# -eq 1 ]] || error "Usage: rollback-release.sh --list | RELEASE_ID"
+[[ $# -eq 1 ]] || error "Usage: rollback-release.sh --list (-l) | RELEASE_ID"
 
 RELEASE_ID="$1"
 
