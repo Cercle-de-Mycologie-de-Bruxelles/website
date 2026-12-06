@@ -75,7 +75,7 @@ handle_deployment_failure() {
 
         echo "Attempting automatic application rollback..." >&2
 
-        if ! DEPLOY_LOCK_HELD=1 bash "$ROLLBACK_SCRIPT" "$PREVIOUS_RELEASE_ID"; then
+        if ! DEPLOY_LOCK_HELD=1 ROLLBACK_AUTOMATIC=1 bash "$ROLLBACK_SCRIPT" "$PREVIOUS_RELEASE_ID"; then
             echo "CRITICAL: Automatic application rollback failed." >&2
             restore_failed=1
         fi
