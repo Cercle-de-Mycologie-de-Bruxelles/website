@@ -15,6 +15,7 @@ LOCK_FILE="$BASE/deploy.lock"
 
 PUBLIC_DIRS=(
     "assets"
+    "build"
     "excursions"
     "images"
     "private"

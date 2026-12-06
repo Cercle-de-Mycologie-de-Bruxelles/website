@@ -14,7 +14,7 @@ SHARED_DIR="$DEPLOY_BASE/shared"
 LOCK_FILE="$DEPLOY_BASE/deploy.lock"
 
 # Validate release identifier
-if [[ ! "$RELEASE_ID" =~ ^[A-Za-z0-9_-]+$ ]]; then
+if [[ ! "$RELEASE_ID" =~ ^[A-Za-z0-9._-]+$ ]]; then
     echo "ERROR: Invalid release identifier." >&2
     exit 1
 fi
@@ -115,6 +115,18 @@ echo "Installing production dependencies..."
 
     echo "Checking Laravel application..."
     "$PHP_BIN" artisan about --only=environment >/dev/null
+
+    echo "Clearing and caching Laravel configuration..."
+    "$PHP_BIN" artisan config:clear
+    "$PHP_BIN" artisan config:cache
+
+    echo "Clearing and caching Laravel routes..."
+    "$PHP_BIN" artisan route:clear
+    "$PHP_BIN" artisan route:cache
+
+    echo "Clearing and caching Laravel views..."
+    "$PHP_BIN" artisan view:clear
+    "$PHP_BIN" artisan view:cache
 )
 
 echo "Release preparation completed successfully."

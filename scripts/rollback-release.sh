@@ -13,6 +13,7 @@ ROLLBACK_AUTOMATIC="${ROLLBACK_AUTOMATIC:-0}"
 
 PUBLIC_DIRS=(
     "assets"
+    "build"
     "excursions"
     "images"
     "private"
