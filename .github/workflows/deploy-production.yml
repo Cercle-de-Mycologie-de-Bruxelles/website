@@ -156,8 +156,7 @@ jobs:
             --filter='+ /config/***' \
             --filter='+ /database/***' \
             --filter='+ /lang/***' \
-            --filter='+ /resources/' \
-            --filter='+ /resources/views/***' \
+            --filter='+ /resources/***' \
             --filter='+ /routes/***' \
             --filter='- *' \
             -e "$SSH_COMMAND" \
