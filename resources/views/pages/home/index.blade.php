@@ -22,9 +22,9 @@
 @section('main-content')
 	<x-home.carousel>
 		<x-home.carousel-item
-			:route="route('activities', [], false)"
+			:route="route('excursions', [], false)"
 			image="/images/groupe/ParticipantsAuderghem28092025.JPG"
-			title="Le programme des activités 2026 est arrivé !"
+			title="Voir les comptes-rendus des sorties 2026"
 		/>
 		<x-home.carousel-item
 			:route="route('parasites', [], false)"
