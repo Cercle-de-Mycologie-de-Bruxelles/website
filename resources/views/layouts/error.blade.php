@@ -22,7 +22,7 @@
 <header>
     <div>
         <div id="topTitle">
-            <a href="{{ route('home', [], false) }}" id="title">
+            <a href="/" id="title">
                 <img srcset="/assets/common/img/icon256.png 256w,
 								 /assets/common/img/icon1500.png 1500w"
                      sizes="(max-width: 420px) 1500px,
