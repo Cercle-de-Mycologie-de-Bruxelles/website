@@ -96,7 +96,8 @@ jobs:
             [[ "$value" =~ ^[A-Za-z0-9_./-]+$ ]]
           done
 
-          [[ "$HEALTH_URL" =~ ^https://[A-Za-z0-9./_?=&%-]+$ ]]
+          url-pattern='^https://[A-Za-z0-9./_?=&%-]+$'
+          [[ "$HEALTH_URL" =~ $url-pattern ]]
 
           echo "Deployment configuration validated."
 
