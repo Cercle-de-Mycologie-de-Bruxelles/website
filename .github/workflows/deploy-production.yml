@@ -25,7 +25,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          ref: main
+          ref: cd-test
 
       - name: Configure SSH
         shell: bash
@@ -50,10 +50,7 @@ jobs:
           node-version: 24
 
       - name: Install frontend dependencies
-        run: |
-          pwd
-          ls -l
-          npm ci
+        run: npm ci
 
       - name: Build frontend assets
         run: npm run build
