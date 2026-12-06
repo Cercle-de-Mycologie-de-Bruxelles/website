@@ -50,7 +50,10 @@ jobs:
           node-version: 24
 
       - name: Install frontend dependencies
-        run: npm ci
+        run: |
+          pwd
+          ls -l
+          npm ci
 
       - name: Build frontend assets
         run: npm run build
