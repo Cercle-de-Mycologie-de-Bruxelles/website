@@ -24,8 +24,8 @@ Route::get('/unsubscribe/{subId}/{token}', [SubscriptionController::class, 'unsu
 // Simple views routes
 
 Route::view('/publications', 'pages.publications.index')->name('publications');
-Route::view('/devenir-membre', 'pages.member.index')->name('member');
 Route::view('/champi-parasite-des-plantes', 'pages.champi-parasite.index')->name('parasites');
+//Route::view('/devenir-membre', 'pages.member.index')->name('member'); // disabled
 
 Route::view('/error/403', 'errors.403');
 Route::view('/error/404', 'errors.404');
