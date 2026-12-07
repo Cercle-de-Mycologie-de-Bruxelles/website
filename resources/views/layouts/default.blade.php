@@ -10,11 +10,16 @@
 
     @stack('additions') {{-- additionals meta or links --}}
 
-    @hasSection('title')
-        <title>@yield('title') - Cercle de Mycologie de Bruxelles</title>
-    @else
-        <title>Cercle de Mycologie de Bruxelles</title>
-    @endif
+    <title>
+        @if(config('app.env') === 'local')
+            [DEV]
+        @endif
+        @hasSection('title')
+            @yield('title') - Cercle de Mycologie de Bruxelles
+        @else
+            Cercle de Mycologie de Bruxelles
+        @endif
+    </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="shortcut icon" type="image/x-icon" href="/assets/common/img/icon.ico">
