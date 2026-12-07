@@ -1,43 +1,53 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=.7">
-	<meta name="description" content="@yield('description')">
-@hasSection('additions')
-@yield('additions') {{-- google & description meta or canonical link --}}
-@endif
-@hasSection('title')
-	<title>@yield('title') - CMB</title>
-@else
-	<title>Cercle de Mycologie de Bruxelles</title>
-@endif
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="shortcut icon" type="image/x-icon" href="/assets/common/img/icon.ico">
-	<link rel="shortcut icon" type="image/png" sizes="64x64" href="/assets/common/img/icon64wt.png">
-	<link rel="shortcut icon" type="image/png" sizes="256x256" href="/assets/common/img/icon256wt.png">
-	<link rel="apple-touch-icon" sizes="256x256" href="/assets/common/img/icon256wt.png">
-	<link rel="stylesheet" href="/assets/common/css/main.css">
-	<link rel="stylesheet" href="/assets/common/css/header.css">
-	<link rel="stylesheet" href="/assets/common/css/footer.css">
-@yield('stylesheets')
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=.7, viewport-fit=cover">
+    <meta name="theme-color" content="#cfd7ea">
+    @hasSection('description')
+        <meta name="description" content="@yield('description')">
+    @endif
+
+    @stack('additions') {{-- additionals meta or links --}}
+
+    @hasSection('title')
+        <title>@yield('title') - Cercle de Mycologie de Bruxelles</title>
+    @else
+        <title>Cercle de Mycologie de Bruxelles</title>
+    @endif
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" type="image/x-icon" href="/assets/common/img/icon.ico">
+    <link rel="shortcut icon" type="image/png" sizes="64x64" href="/assets/common/img/icon64.png">
+    <link rel="shortcut icon" type="image/png" sizes="256x256" href="/assets/common/img/icon256.png">
+    <link rel="apple-touch-icon" sizes="256x256" href="/assets/common/img/icon256.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap">
+    @stack('styles')
+
+    @vite(['resources/js/app.ts', 'resources/scss/app.scss'])
+    @stack('assets')
 </head>
 <body>
-@includeWhen(config('app.debug'), 'partials.debug')
-@includeWhen($showCookieBanner, 'partials.cookie-banner')
+@hasStack('svgSymbols')
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        @stack('svgSymbols')
+    </svg>
+@endif
 
-@include('partials.header')
+@includeWhen(config('app.debug'), 'common.partials.debug')
+@includeWhen($showCookieBanner, 'common.partials.cookie_banner')
+
+@include('common.partials.header')
 
 <main>
-@yield('main-content')
+    @yield('main-content')
 </main>
-@include('partials.footer')
+
+@include('common.partials.footer')
+
+@stack('dialogs')
 
 <script src="/assets/common/js/navbar.js"></script>
-@yield('scripts')
-@if($showCookieBanner)
-	<script src="/assets/common/js/cookie-banner.js"></script>
-@endif
+@stack('scripts')
 </body>
 </html>

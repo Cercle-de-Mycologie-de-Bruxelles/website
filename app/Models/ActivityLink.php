@@ -20,6 +20,6 @@ class ActivityLink extends Model{
 	public $timestamps = false;
 
 	public function activity(){
-        return $this->belongsTo(Activity::class, 'activity_id');
-    }
+		return $this->belongsTo(Activity::class, 'activity_id');
+	}
 }

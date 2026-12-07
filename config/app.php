@@ -54,6 +54,8 @@ return [
 
 	'url' => env('APP_URL', 'http://localhost'),
 
+    'canonical_url' => env('APP_CANONICAL_URL', env('APP_URL')),
+
 	/*
 	|--------------------------------------------------------------------------
 	| Application Timezone
@@ -66,6 +68,8 @@ return [
 	*/
 
 	'timezone' => env('APP_TIMEZONE', 'UTC'),
+
+	'schedule_timezone' => env('APP_TIMEZONE', 'UTC'),
 
 	/*
 	|--------------------------------------------------------------------------

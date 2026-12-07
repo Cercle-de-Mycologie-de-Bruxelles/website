@@ -1,0 +1,232 @@
+name: Deploy production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Laravel to production
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Configure SSH
+        shell: bash
+        env:
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/id_ed25519"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          
+          echo "SSH_COMMAND=ssh -4 -T -p $SSH_PORT -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" >> "$GITHUB_ENV"
+
+      - name: Synchronize deployment scripts
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          set -Eeuo pipefail
+
+          $SSH_COMMAND "$SSH_USER@$SSH_HOST" \
+            "mkdir -p '$DEPLOY_BASE/scripts' && chmod 700 '$DEPLOY_BASE/scripts'"
+
+          rsync -az --delete \
+            -e "$SSH_COMMAND" \
+            "$GITHUB_WORKSPACE/scripts/" \
+            "$SSH_USER@$SSH_HOST:$DEPLOY_BASE/scripts/"
+
+          echo "Deployment scripts synchronized."
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Verify frontend build
+        run: |
+          set -euo pipefail
+
+          test -s public/build/manifest.json
+          test -d public/build/assets
+
+          echo "Frontend build completed successfully."
+
+      - name: Define release
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "RELEASE_ID=${GITHUB_SHA:0:12}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
+
+      - name: Create remote release directories
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          set -euo pipefail
+
+          RELEASE_DIR="$DEPLOY_BASE/releases/$RELEASE_ID"
+          STAGING_DIR="$DEPLOY_BASE/staging/$RELEASE_ID/public-assets"
+
+          $SSH_COMMAND \
+            "$SSH_USER@$SSH_HOST" \
+            "mkdir -p '$RELEASE_DIR' '$STAGING_DIR'"
+
+          echo "Remote release directories created."
+
+      - name: Transfer Laravel application
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          set -euo pipefail
+
+          RELEASE_DIR="$DEPLOY_BASE/releases/$RELEASE_ID"
+
+          rsync -az \
+            --exclude='/bootstrap/cache/' \
+            --filter='+ /app/***' \
+            --filter='+ /artisan' \
+            --filter='+ /bootstrap/***' \
+            --filter='+ /composer.json' \
+            --filter='+ /composer.lock' \
+            --filter='+ /config/***' \
+            --filter='+ /database/***' \
+            --filter='+ /lang/***' \
+            --filter='+ /resources/***' \
+            --filter='+ /routes/***' \
+            --filter='- *' \
+            -e "$SSH_COMMAND" \
+            ./ \
+            "$SSH_USER@$SSH_HOST:$RELEASE_DIR/"
+
+          echo "Laravel application transferred."
+
+      - name: Stage public directories
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          set -euo pipefail
+
+          STAGING_DIR="$DEPLOY_BASE/staging/$RELEASE_ID/public-assets"
+
+          for DIRECTORY in assets excursions images private ressources; do
+            rsync -az --delete \
+              -e "$SSH_COMMAND" \
+              "public/$DIRECTORY/" \
+              "$SSH_USER@$SSH_HOST:$STAGING_DIR/$DIRECTORY/"
+          done
+
+          echo "Public directories staged."
+
+      - name: Stage frontend build
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          set -euo pipefail
+
+          STAGING_DIR="$DEPLOY_BASE/staging/$RELEASE_ID/public-assets"
+
+          rsync -az --delete \
+            -e "$SSH_COMMAND" \
+            public/build/ \
+            "$SSH_USER@$SSH_HOST:$STAGING_DIR/build/"
+
+          echo "Frontend build staged."
+
+      - name: Verify staged release
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+        run: |
+          set -euo pipefail
+
+          RELEASE_DIR="$DEPLOY_BASE/releases/$RELEASE_ID"
+          STAGING_DIR="$DEPLOY_BASE/staging/$RELEASE_ID/public-assets"
+
+          $SSH_COMMAND "$SSH_USER@$SSH_HOST" \
+            "test -s '$RELEASE_DIR/artisan' &&
+             test -s '$RELEASE_DIR/composer.lock' &&
+             test -s '$STAGING_DIR/build/manifest.json' &&
+             echo 'Staged release verified.';"
+
+      - name: Deploy production
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          DEPLOY_BASE: ${{ vars.DEPLOY_BASE }}
+          WEBROOT: ${{ vars.WEBROOT }}
+          PHP_BIN: ${{ vars.PHP_BIN }}
+          DB_HOST: ${{ vars.DB_HOST }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          HEALTH_URL: ${{ vars.HEALTH_URL }}
+        run: |
+          set -euo pipefail
+
+          : "${DB_PASSWORD:?DB_PASSWORD is required}"
+
+          echo "Starting production deployment..."
+          echo "Release ID: $RELEASE_ID"
+
+          REMOTE_COMMAND="IFS= read -r DB_PASSWORD || exit 1
+          export DB_PASSWORD
+          DEPLOY_BASE='$DEPLOY_BASE' \
+          WEBROOT='$WEBROOT' \
+          PHP_BIN='$PHP_BIN' \
+          DB_HOST='$DB_HOST' \
+          HEALTH_URL='$HEALTH_URL' \
+          bash '$DEPLOY_BASE/scripts/deploy-production.sh' '$RELEASE_ID'"
+
+          printf '%s\n' "$DB_PASSWORD" |
+            $SSH_COMMAND \
+              "$SSH_USER@$SSH_HOST" \
+              "$REMOTE_COMMAND"
+
+          echo "Production deployment finished successfully."

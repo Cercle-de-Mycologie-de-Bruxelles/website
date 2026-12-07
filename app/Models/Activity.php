@@ -2,30 +2,42 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Hidehalo\Nanoid;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Class Activity
+ *
+ * Represents an activity that users can participate in.
+ *
+ * @property string $id The unique identifier for the activity.
+ * @property string $title The title of the activity.
+ * @property string $guide_id The ID of the guide associated with the activity.
+ * @property Carbon $start_date The start date and time of the activity.
+ * @property int $duration The duration of the activity in minutes.
+ * @property string|null $description A description of the activity.
+ * @property string|null $meeting_point The ID of the meeting point for the activity.
+ * @property bool $harvest_allowed Indicates whether harvesting is allowed during the activity.
+ * @property bool $visible Indicates whether the activity is visible to users.
+ * @property bool $cancelled Indicates whether the activity has been cancelled.
+ * @property string|null $updated_by The ID of the user who last updated the activity.
+ */
+#[Table(name: "activities", keyType: 'string', incrementing: false, timestamps: false)]
+#[Fillable([
+    'title',
+    'guide_id',
+    'start_date',
+    'duration',
+    'description',
+    'meeting_point',
+    'visible',
+    'updated_by'
+])]
 class Activity extends Model{
-
-	use HasUuids;
-
-	protected $table = "activities";
-
-	public $incrementing = false;
-	protected $keyType = 'string';
-
-	protected $fillable = [
-		'title',
-		'guide_id',
-		'start_date',
-		'duration',
-		'description',
-		'meeting_point',
-		'visible',
-		'updated_by'
-	];
 
 	protected $with = [
 		'guide',
@@ -37,18 +49,9 @@ class Activity extends Model{
 	protected $casts = [
 		'cancelled' => 'boolean',
 		'visible' => 'boolean',
+        'harvest_allowed' => 'boolean',
 		'start_date' => 'datetime',
 	];
-
-	public $timestamps = false;
-	/* /!\
-	the database is configured to update timestamps and not Eloquent
-		> (...)
-		> created_time timestamp default CURRENT_TIMESTAMP,
-		> updated_time timestamp default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP,
-		> (...)
-	see the .sql file that creates the database
-	*/
 
 	/**
 	 * Generates a new unique identifier for the activity.
@@ -63,18 +66,6 @@ class Activity extends Model{
 		
 		$nano = new Nanoid\Client();
 		return 'a' . $nano->generateId($length - 1, Nanoid\Client::MODE_DYNAMIC); // -1 because of the 'a' prefix
-	}
-
-	/**
-	 * Returns the unique identifiers for the model.
-	 *
-	 * This method is used by the HasUuids trait to determine which
-	 * attributes should be treated as unique identifiers.
-	 *
-	 * @return array<int, string> An array of attribute names that are unique identifiers.
-	 */
-	public function uniqueIds(): array{
-		return ['id'];
 	}
 
 	/**
@@ -109,9 +100,20 @@ class Activity extends Model{
 		return self::where('cancelled', false)
 					->where('visible', true)
 					->where('start_date', '>', now())
-					->orderBy('start_date', 'asc')
+					->oldest('start_date')
 					->first();
 	}
+
+    /**
+     * Defines the relationship between Activity and ActivitySeason.
+     *
+     * Each activity belongs to a specific season, identified by the 'season_id' foreign key.
+     *
+     * @return BelongsTo The relationship instance.
+     */
+    public function season(): BelongsTo {
+        return $this->belongsTo(ActivitySeason::class, 'season_id');
+    }
 
 	public function guide(){
 		return $this->belongsTo(Guide::class);
@@ -121,11 +123,19 @@ class Activity extends Model{
 		return $this->belongsTo(MeetingPoint::class, 'meeting_point');
 	}
 
+    public function materials(){
+        return $this->belongsToMany(Material::class);
+    }
+
 	public function updatedBy(){
 		return $this->belongsTo(User::class, 'updated_by');
 	}
 
 	public function links(){
 		return $this->hasMany(ActivityLink::class, 'activity_id');
+	}
+
+	public function subscriptions(){
+		return $this->hasMany(ActivityNotificationSubscription::class, 'activity_id');
 	}
 }

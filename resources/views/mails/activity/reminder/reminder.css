@@ -1,0 +1,29 @@
+.c_activity-name{
+	font-style: italic;
+}
+.c_activity-time{
+	font-weight: bold;
+}
+.c_activity_resume{
+	border: solid 1px #555;
+	padding: 12px;
+	border-radius: 10px;
+}
+.c_activity_resume .c_title{
+	font-size: 1.1rem;
+}
+.c_activity-info-table{
+	margin-bottom: 12px;
+}
+.c_activity-info-table table{
+	border-spacing: 0;
+}
+.c_activity-info-table td{
+	vertical-align: top;
+}
+.c_activity-info-table .c_dot{
+	padding-right: 4px;
+}
+.c_activity-info-table .c_dash{
+	padding: 0 4px 0 12px;
+}

@@ -1,11 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+/* /!\ Legacy file only used for forays /!\ */
 
-html{
-	--scrollbar-color: rgb(158, 158, 158);
-	--basic-text-color: rgb(37, 37, 37);
-	--basic-bg-color: rgb(240, 240, 240);
-	--legal-text-color: rgb(135, 135, 135);
-}
 *{
 	margin: 0;
 	padding: 0;
@@ -18,6 +12,9 @@ html{
 	border: none;
 	color: inherit;
 	scroll-behavior: smooth;
+}
+hr{
+	border: solid 1px #bbb;
 }
 h1, h2, h3, h4, h5, h6{
 	font-weight: 700;
@@ -34,10 +31,11 @@ body > main{
 body{
 	display: flex;
 	flex-direction: column;
+	align-items: center;
 }
 body > header > div,
 body > main,
-body > footer > div{ /* Limit height to 2400px and center */
+body > footer{ /* Limit height to 2400px and center */
 	margin: auto;
 	max-width: 2400px;
 }
@@ -49,6 +47,25 @@ body > footer > div{ /* Limit height to 2400px and center */
 }
 .bold{
 	font-weight: 680;
+}
+button{
+	display: block;
+	cursor: pointer;
+}
+.cmb-btn{
+	background-color: var(--cmb-blue);
+	color: var(--cmb-white);
+	padding: var(--cmb-btn-padding);
+	border-radius: var(--cmb-btn-border-radius);
+	cursor: pointer;
+}
+.cmb-btn:hover,
+.cmb-btn:focus{
+	background-color: var(--cmb-blue-hover);
+	text-decoration: none;
+}
+.cmb-btn:focus{
+	outline: solid 2px var(--cmb-btn-outline-color);
 }
 
 /* ScrollBar */
