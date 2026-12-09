@@ -108,47 +108,47 @@
             <section class="gallery">
                 <h3>Galerie d'images</h3>
                 <div class="imageGroup">
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Coleosporium%20tussilaginis%20sur%20Campanula%20trachelium.JPG',
                         'alt' => 'Coleosporium tussilaginis sur Campanula trachelium',
                         'caption' => 'Coleosporium tussilaginis sur Campanula trachelium'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Gymnosporangium%20sabinae%20sur%20Juniperus%20x%20media.JPG',
                         'alt' => 'Gymnosporangium sabinae sur Juniperus x media',
                         'caption' => 'Gymnosporangium sabinae sur Juniperus x media'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Uromyces%20dactylidis%20sur%20Ranunculus%20ficaria.JPG',
                         'alt' => 'Uromyces dactylidis sur Ranunculus ficaria',
                         'caption' => 'Uromyces dactylidis sur Ranunculus ficaria'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Uromyces%20ficariae%20sur%20Ranunuculus%20ficaria.JPG',
                         'alt' => 'Uromyces ficariae sur Ranunuculus ficaria',
                         'caption' => 'Uromyces ficariae sur Ranunuculus ficaria'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Puccinia%20pulverulenta%20sur%20Epilobium%20hirsutum.JPG',
                         'alt' => 'Puccinia pulverulenta sur Epilobium hirsutum',
                         'caption' => 'Puccinia pulverulenta sur Epilobium hirsutum'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Ecidie%20entiere%20d%20Uromyces%20dactylidis.JPG',
                         'alt' => 'Ecidie entière d\'Uromyces dactylidis',
                         'caption' => 'Ecidie entière d\'Uromyces dactylidis'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Peridium%20de%20%20l%20ecidie.JPG',
                         'alt' => 'Péridium de l\'écidie',
                         'caption' => 'Péridium de l\'écidie'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/Entyloma%20ficariae%20sur%20Ranunculus%20ficaria.JPG',
                         'alt' => 'Entyloma ficariae sur Ranunculus ficaria',
                         'caption' => 'Entyloma ficariae sur Ranunculus ficaria'
                     ])
-                    @include('common.partials.image', [
+                    @include('components.web.image.image', [
                         'src' => '/images/parasites/K.%20uredinis.jpg',
                         'alt' => 'K. uredinis',
                         'caption' => 'K. uredinis - 2 noyaux dans chaque urédospore'

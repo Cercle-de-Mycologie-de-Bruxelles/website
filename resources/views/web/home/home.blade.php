@@ -21,18 +21,18 @@
 @endpushonce
 
 @section('main-content')
-    <x-home.carousel>
-        <x-home.carousel-item
+    <x-web.home.carousel>
+        <x-web.home.carousel-item
                 :route="route('excursions', [], false)"
                 image="/images/groupe/ParticipantsAuderghem28092025.JPG"
                 title="Voir les comptes-rendus des sorties 2026"
         />
-        <x-home.carousel-item
+        <x-web.home.carousel-item
                 :route="route('parasites', [], false)"
                 image="/images/parasites/P.%20albescens.jpg"
                 title="Article: Les champignons parasites des plantes"
         />
-    </x-home.carousel>
+    </x-web.home.carousel>
 
     @isset($nextActivity)
         <article class="interesting flip">

@@ -1,9 +1,7 @@
 // import main SCSS file for the application
 @use 'abstracts/variables';
 @use 'base/base';
-@use '@@/views/common/partials/cookie_banner';
-@use '@@/views/common/partials/header';
-@use '@@/views/common/partials/footer';
+@use '@@/views/components/web/web-components';
 @use "@@/views/errors/error";
 
 // import page styles

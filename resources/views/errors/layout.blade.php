@@ -18,7 +18,7 @@
     @vite(['resources/scss/app.scss'])
 </head>
 <body>
-@includeWhen(config('app.debug'), 'common.partials.debug')
+@includeWhen(config('app.debug'), 'components.debug')
 <header>
     <div>
         <div id="topTitle">
@@ -65,7 +65,7 @@
                 Consultez notre liste de pages populaires ci-dessous&nbsp;:
             </p>
             <nav>
-                <x-common.nav-links display-parasites/>
+                <x-web.common.nav-links display-parasites/>
             </nav>
         </section>
     </div>

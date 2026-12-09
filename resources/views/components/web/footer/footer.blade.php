@@ -41,7 +41,7 @@
 			<div id="links">
 				<div id="utils">
 					<h2>Liens utiles</h2>
-					<x-common.nav-links display-home/>
+					<x-web.common.nav-links display-home/>
 				</div>
 				<div id="legal">
 					<a href="#credit">Crédits</a>

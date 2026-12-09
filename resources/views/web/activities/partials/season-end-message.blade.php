@@ -16,7 +16,7 @@
     </p>
 
     <div class="buttons-container">
-        <x-activity.notify-button
+        <x-web.activity.notify-button
             target-id="season-upcoming"
             :target-title="'Saison $currentSeasonYear'"
             notification-type="season"

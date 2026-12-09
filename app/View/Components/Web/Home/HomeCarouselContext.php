@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View;
+namespace App\View\Components\Web\Home;
 
 /**
  * Class HomeCarouselContext

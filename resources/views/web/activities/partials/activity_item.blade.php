@@ -120,7 +120,7 @@
                     @include('web.activities.partials.link-button', ['url' => $link->url, 'text' => $link->text])
                 @endforeach
                 @if(!$hideActivity)
-                    <x-activity.notify-button
+                    <x-web.activity.notify-button
                         :target-id="$activity->id"
                         :target-title="$activity->title"
                         notification-type="activity"

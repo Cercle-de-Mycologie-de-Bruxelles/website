@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Components\Activity;
+namespace App\View\Components\Web\Activity;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -51,6 +51,6 @@ class NotifyButton extends Component
 
     public function render(): View
     {
-        return view('components.activity.notify-button');
+        return view('components.web.activity.notify-button');
     }
 }

@@ -1,8 +1,7 @@
 <?php
 
-namespace App\View\Components\Home;
+namespace App\View\Components\Web\Home;
 
-use App\View\HomeCarouselContext;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
@@ -26,6 +25,6 @@ class CarouselItem extends Component
      */
     public function render(): View
     {
-        return view('components.home.carousel-item');
+        return view('components.web.home.carousel-item');
     }
 }

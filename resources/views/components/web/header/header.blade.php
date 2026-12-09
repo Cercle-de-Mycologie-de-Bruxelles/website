@@ -20,7 +20,7 @@
 		</div>
 		
 		<nav>
-			<x-common.nav-links/>
+			<x-web.common.nav-links/>
 		</nav>
 	</div>
 </header>

@@ -39,16 +39,20 @@
     </svg>
 @endif
 
-@includeWhen(config('app.debug'), 'common.partials.debug')
-@includeWhen($showCookieBanner, 'common.partials.cookie_banner')
+@if(config('app.debug'))
+    <x-debug/>
+@endif
+@if($showCookieBanner)
+    <x-web.cookie-banner/>
+@endif
 
-@include('common.partials.header')
+<x-web.header/>
 
 <main>
     @yield('main-content')
 </main>
 
-@include('common.partials.footer')
+<x-web.footer/>
 
 @stack('dialogs')
 
