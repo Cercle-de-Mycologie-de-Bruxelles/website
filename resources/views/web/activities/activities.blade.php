@@ -11,7 +11,7 @@
 @endpushonce
 
 @pushonce('assets')
-    @vite(['resources/scss/activities.scss', 'resources/js/activities.ts'])
+    @vite(['resources/scss/web/activities.scss', 'resources/js/web/activities.ts'])
 @endpushonce
 
 @pushonce('additions')

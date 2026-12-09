@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap">
     @stack('styles')
 
-    @vite(['resources/js/web.ts', 'resources/scss/web.scss'])
+    @vite(['resources/js/web/web.ts', 'resources/scss/web/web.scss'])
     @stack('assets')
 </head>
 <body>

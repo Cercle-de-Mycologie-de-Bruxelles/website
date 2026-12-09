@@ -51,6 +51,6 @@ class NotifyButton extends Component
 
     public function render(): View
     {
-        return view('components.web.activity.notify-button');
+        return view('components.web.activity.notify-button.notify-button');
     }
 }

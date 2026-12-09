@@ -1,8 +1,0 @@
-// import main SCSS file for the application
-@use 'abstracts/variables';
-@use 'base/base';
-@use '@@/views/components/web/web-components';
-@use "@@/views/errors/error";
-
-// import page styles
-@use "@@/views/web/web-pages";

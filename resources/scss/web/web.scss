@@ -1,0 +1,5 @@
+@use 'base/base';
+@use '@/abstracts/variables';
+@use "@@/views/web/web-pages";
+@use '@@/views/components/web/web-components';
+@use "@@/views/errors/error";
