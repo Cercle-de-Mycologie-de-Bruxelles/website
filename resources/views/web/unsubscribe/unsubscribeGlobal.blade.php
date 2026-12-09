@@ -1,4 +1,4 @@
-@extends('web.unsubscribe.layout')
+@extends('web.unsubscribe.unsubscribe-layout')
 
 @section('unsubscribeTitle')
     {{ $subscriberEmail }} désabonné avec succès

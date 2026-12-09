@@ -1,4 +1,4 @@
-@extends('web.layout')
+@extends('web.web-layout')
 
 @pushonce('styles')
     <link rel="stylesheet" href="/assets/unsubscribe/unsubscribe.css">

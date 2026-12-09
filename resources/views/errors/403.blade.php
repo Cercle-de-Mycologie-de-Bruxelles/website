@@ -1,4 +1,4 @@
-@extends('errors.layout')
+@extends('errors.error-layout')
 
 @section('code', '403')
 @section('reason', "Vous n'avez pas les autorisations nécessaires pour accéder à cette ressource.")

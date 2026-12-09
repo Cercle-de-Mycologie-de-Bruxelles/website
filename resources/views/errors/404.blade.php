@@ -1,4 +1,4 @@
-@extends('errors.layout')
+@extends('errors.error-layout')
 
 @section('code', '404')
 @section('reason', "La ressource demandée n'a pas été trouvée.")

@@ -1,4 +1,4 @@
-@extends('web.layout')
+@extends('web.web-layout')
 
 @section('description', 'Découvrez le Cercle de Mycologie de Bruxelles, où les passionnés des champignons se réunissent pour partager leurs connaissances et rester à jour avec les dernières actualités fongiques. Rejoignez notre communauté et explorez le monde mystérieux des champignons !')
 

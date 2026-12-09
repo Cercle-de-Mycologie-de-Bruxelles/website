@@ -1,4 +1,4 @@
-@extends('mails.layout')
+@extends('mails.mail-layout')
 
 @section('mainContent')
 	<p>

@@ -1,4 +1,4 @@
-@extends('errors.layout')
+@extends('errors.error-layout')
 
 @section('code', '503')
 @section('reason', "Service temporairement indisponible ou en maintenance.")

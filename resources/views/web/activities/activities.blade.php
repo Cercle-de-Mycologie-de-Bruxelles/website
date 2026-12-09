@@ -1,4 +1,4 @@
-@extends('web.layout')
+@extends('web.web-layout')
 
 @section('title')
     Activités {{ $currentSeasonYear }}
