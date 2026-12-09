@@ -58,7 +58,7 @@
         </header>
         <div class="main-content">
             <div class="info-group-container">
-                @component('pages.activities.partials.info-group', ['title' => 'Où et quand ?', 'class' => 'where-when'])
+                @component('web.activities.partials.info-group', ['title' => 'Où et quand ?', 'class' => 'where-when'])
                     <li class="info location">
                         <img src="/assets/common/img/svg/location.svg" alt="">
                         <a href="{{ $activity->meetingPoint->getMapsLink() }}" target="_blank">
@@ -74,7 +74,7 @@
                         <span>Dure environ {{ displayDuration($activity->duration) }}</span>
                     </li>
                 @endcomponent
-                @component('pages.activities.partials.info-group', ['title' => 'Guide', 'class' => 'guide'])
+                @component('web.activities.partials.info-group', ['title' => 'Guide', 'class' => 'guide'])
                     <li class="info">
                         <img src="/assets/common/img/svg/profile.svg" alt="">
                         <span>{{ $activity->guide->name }}</span>
@@ -87,7 +87,7 @@
                     @endisset
                 @endcomponent
                 @if(count($activity->materials))
-                    @component('pages.activities.partials.info-group', ['title' => 'Matériel recommandé', 'class' => 'materials'])
+                    @component('web.activities.partials.info-group', ['title' => 'Matériel recommandé', 'class' => 'materials'])
                         @foreach($activity->materials as $material)
                             <li class="info">
                                 <x-svg-icon :path="'materials/' . $material->icon" />
@@ -100,7 +100,7 @@
                     $displayOtherInfoGroup = !$activity->harvest_allowed;
                 @endphp
                 @if($displayOtherInfoGroup)
-                    @component('pages.activities.partials.info-group', ['title' => 'Autres infos', 'class' => 'other'])
+                    @component('web.activities.partials.info-group', ['title' => 'Autres infos', 'class' => 'other'])
                         @if(!$activity->harvest_allowed)
                             <li class="info">
                                 <x-svg-icon :path="'no-harvest.svg'" />
@@ -117,7 +117,7 @@
             </div>
             <div class="activity-actions">
                 @foreach($activity->links as $link)
-                    @include('pages.activities.partials.link-button', ['url' => $link->url, 'text' => $link->text])
+                    @include('web.activities.partials.link-button', ['url' => $link->url, 'text' => $link->text])
                 @endforeach
                 @if(!$hideActivity)
                     <x-activity.notify-button

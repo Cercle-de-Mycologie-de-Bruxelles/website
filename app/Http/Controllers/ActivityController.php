@@ -49,7 +49,7 @@ class ActivityController extends Controller{
 
 		$groupedActivities = $this->groupActivitiesByMonth($activities);
 
-		return view('pages.activities.index', [
+		return view('web.activities.activities', [
 			'currentSeasonYear' => $seasonYear,
 			'groupedActivities' => $groupedActivities,
 			'hasNextActivity' => $hasNextActivity

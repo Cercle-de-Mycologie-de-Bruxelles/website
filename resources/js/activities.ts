@@ -1,1 +1,1 @@
-import '&/../views/pages/activities/index';
+import '../views/web/activities/activities';

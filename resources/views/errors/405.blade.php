@@ -1,4 +1,4 @@
-@extends('layouts.error')
+@extends('errors.layout')
 
 @section('code', '405')
 @section('reason', "Méthode non autorisée.")

@@ -21,7 +21,7 @@
 @endpushonce
 
 @pushonce('dialogs')
-    @include('pages.activities.partials.subscription-mail-modal')
+    @include('web.activities.partials.subscription-mail-modal')
 @endpushonce
 
 <div class="notify-btn-wrapper">

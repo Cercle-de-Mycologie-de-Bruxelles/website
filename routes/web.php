@@ -12,7 +12,7 @@ Route::get('/', [HomeController::class, 'display'])->name('home');
 Route::get('/activites', [ActivityController::class, 'publicDisplay'])->name('activities');
 Route::get('/activites/{id}', [ActivityController::class, 'redirectToHash'])->name('activityDetail');
 Route::get('/excursions', function () {
-	return view('pages.excursions.index');
+	return view('web.excursions.excursions');
 })->name('excursions');
 // TODO: exclude cookie middleware for /excursions/xx/abc
 //		 ->withoutMiddleware([CheckCookiesAccepted::class])
@@ -23,9 +23,9 @@ Route::get('/unsubscribe/{subId}/{token}', [SubscriptionController::class, 'unsu
 
 // Simple views routes
 
-Route::view('/publications', 'pages.publications.index')->name('publications');
-Route::view('/champi-parasite-des-plantes', 'pages.champi-parasite.index')->name('parasites');
-//Route::view('/devenir-membre', 'pages.member.index')->name('member'); // disabled
+Route::view('/publications', 'web.publications.publications')->name('publications');
+//Route::view('/devenir-membre', 'web.member.member')->name('member'); // disabled
+Route::view('/champi-parasite-des-plantes', 'web.parasites.parasites')->name('parasites');
 
 Route::view('/error/403', 'errors.403');
 Route::view('/error/404', 'errors.404');
