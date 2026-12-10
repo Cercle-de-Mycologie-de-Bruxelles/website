@@ -1,10 +1,5 @@
 @use '@/abstracts/mixins-activity';
-@use './info-group';
-
-$activity-bg: #00000015;
-$activity-highlight-bg: #a4c2e8;
-$activity-ongoing-bg: #d3eada;
-$activity-cancelled-bg: #e3a3a3;
+@use '@@/views/components/web/activity/styles/activity-item-variables' as activity;
 
 .activity {
   width: 100%;
@@ -48,11 +43,11 @@ $activity-cancelled-bg: #e3a3a3;
 
   .main-wrapper {
     @include mixins-activity.card-style;
-    background-color: $activity-bg;
+    background-color: activity.$background-color;
   }
 
   #next & .main-wrapper {
-    background-color: $activity-highlight-bg;
+    background-color: activity.$highlight-background-color;
   }
 
   header {
@@ -153,12 +148,12 @@ $activity-cancelled-bg: #e3a3a3;
   }
 
   &.ongoing .main-wrapper {
-    background-color: $activity-ongoing-bg;
+    background-color: activity.$ongoing-background-color;
   }
 
   &.cancelled {
     .main-wrapper {
-      background-color: $activity-cancelled-bg;
+      background-color: activity.$cancelled-background-color;
     }
 
     header .title {

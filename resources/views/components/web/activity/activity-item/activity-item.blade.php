@@ -58,7 +58,7 @@
         </header>
         <div class="main-content">
             <div class="info-group-container">
-                @component('web.activities.partials.info-group', ['title' => 'Où et quand ?', 'class' => 'where-when'])
+                <x-web.activity.info-group :title="'Où et quand ?'" class="where-when">
                     <li class="info location">
                         <img src="/assets/common/img/svg/location.svg" alt="">
                         <a href="{{ $activity->meetingPoint->getMapsLink() }}" target="_blank">
@@ -73,8 +73,8 @@
                         <img src="/assets/common/img/svg/clock-duration.svg" alt="">
                         <span>Dure environ {{ displayDuration($activity->duration) }}</span>
                     </li>
-                @endcomponent
-                @component('web.activities.partials.info-group', ['title' => 'Guide', 'class' => 'guide'])
+                </x-web.activity.info-group>
+                <x-web.activity.info-group :title="'Guide'" class="guide">
                     <li class="info">
                         <img src="/assets/common/img/svg/profile.svg" alt="">
                         <span>{{ $activity->guide->name }}</span>
@@ -85,29 +85,29 @@
                             <a href="tel:{{ $activity->guide->phone }}">{!! formatPhoneNumber($activity->guide->phone) !!}</a>
                         </li>
                     @endisset
-                @endcomponent
+                </x-web.activity.info-group>
                 @if(count($activity->materials))
-                    @component('web.activities.partials.info-group', ['title' => 'Matériel recommandé', 'class' => 'materials'])
+                    <x-web.activity.info-group :title="'Matériel recommandé'" class="materials">
                         @foreach($activity->materials as $material)
                             <li class="info">
-                                <x-svg-icon :path="'materials/' . $material->icon" />
+                                <x-svg-icon :path="'materials/' . $material->icon"/>
                                 <span>{{ $material->name }}</span>
                             </li>
                         @endforeach
-                    @endcomponent
+                    </x-web.activity.info-group>
                 @endif
                 @php
                     $displayOtherInfoGroup = !$activity->harvest_allowed;
                 @endphp
                 @if($displayOtherInfoGroup)
-                    @component('web.activities.partials.info-group', ['title' => 'Autres infos', 'class' => 'other'])
+                    <x-web.activity.info-group :title="'Autres infos'" class="other">
                         @if(!$activity->harvest_allowed)
                             <li class="info">
-                                <x-svg-icon :path="'no-harvest.svg'" />
+                                <x-svg-icon :path="'no-harvest.svg'"/>
                                 <span>Sans cueillette</span>
                             </li>
                         @endif
-                    @endcomponent
+                    </x-web.activity.info-group>
                 @endif
             </div>
             <div class="description">
@@ -117,13 +117,13 @@
             </div>
             <div class="activity-actions">
                 @foreach($activity->links as $link)
-                    @include('web.activities.partials.link-button', ['url' => $link->url, 'text' => $link->text])
+                    <x-web.activity.link-button :url="$link->url" :text="$link->text"/>
                 @endforeach
                 @if(!$hideActivity)
                     <x-web.activity.notify-button
-                        :target-id="$activity->id"
-                        :target-title="$activity->title"
-                        notification-type="activity"
+                            :target-id="$activity->id"
+                            :target-title="$activity->title"
+                            notification-type="activity"
                     />
                 @endif
             </div>

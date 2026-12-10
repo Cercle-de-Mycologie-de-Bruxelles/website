@@ -6,8 +6,10 @@
     <meta name="notification-email-marker" content="{{ $emailMarker }}">
     <meta name="notification-default-label-activity" content="{{ __('notification.defaultLabelActivity') }}">
     <meta name="notification-default-label-season" content="{{ __('notification.defaultLabelSeason') }}">
-    <meta name="notification-subscribed-label-activity" content="{{ __('subscription.subscribedToActivity', ['email' => $emailMarker]) }}">
-    <meta name="notification-subscribed-label-season" content="{{ __('subscription.subscribedToSeason', ['email' => $emailMarker]) }}">
+    <meta name="notification-subscribed-label-activity"
+          content="{{ __('subscription.subscribedToActivity', ['email' => $emailMarker]) }}">
+    <meta name="notification-subscribed-label-season"
+          content="{{ __('subscription.subscribedToSeason', ['email' => $emailMarker]) }}">
     <meta name="notification-modal-description-activity" content="{{ __('notification.modalDescriptionActivity') }}">
     <meta name="notification-modal-description-season" content="{{ __('notification.modalDescriptionSeason') }}">
     <meta name="notification-modal-title-activity" content="{{ __('notification.modalTitleActivity') }}">
@@ -21,7 +23,7 @@
 @endpushonce
 
 @pushonce('dialogs')
-    @include('web.activities.partials.subscription-mail-modal')
+    <x-web.activity.subscription-modal/>
 @endpushonce
 
 <div class="notify-btn-wrapper">
@@ -35,9 +37,9 @@
             title="{{ $defaultLabel }}"
             aria-label="{{ $defaultLabel }}"
     >
-        <x-svg-icon :path="'loading-spinner.svg'" class="loading" />
-        <x-svg-icon :path="'check.svg'" class="check" />
-        <x-svg-icon :path="'mail.svg'" class="mail" />
+        <x-svg-icon :path="'loading-spinner.svg'" class="loading"/>
+        <x-svg-icon :path="'check.svg'" class="check"/>
+        <x-svg-icon :path="'mail.svg'" class="mail"/>
         <span class="notify-text">{{ $notSubscribedText }}</span>
     </button>
     <div class="status-message-wrapper">

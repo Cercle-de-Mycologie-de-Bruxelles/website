@@ -67,7 +67,7 @@
         @endphp
         @if($hasNextActivity && !$groupedActivities[0]->activities[0]->isNext)
             {{-- only display if next activity is not the first --}}
-            @include("web.activities.partials.go-to-next-button")
+            <x-web.activity.go-to-next-button/>
         @endif
         <div id="timeline-container" data-season-year="{{ $currentSeasonYear }}">
             <div class="timeline">
@@ -81,7 +81,7 @@
             </div>
             <div class="activities-container">
                 @if(!$hasNextActivity)
-                    @include("web.activities.partials.season-end-message", ['atLeastOneActivity' => $atLeastOneActivity, 'currentSeasonYear' => $currentSeasonYear])
+                    <x-web.activity.season-end-message :at-least-one-activity="$atLeastOneActivity" :current-season-year="$currentSeasonYear"/>
                 @endif
 
                 @foreach($groupedActivities as $activityGroup)
@@ -104,14 +104,14 @@
                         <ol class="activities-list">
                             @foreach($activityGroup->activities as $activity)
                                 <li class="activity-wrapper" @if($activity->isNext) id="next" @endif>
-                                    @include("web.activities.partials.activity_item", ['activity' => $activity, 'sameYear' => $sameYear])
+                                    <x-web.activity.activity-item :activity="$activity" :same-year="$sameYear"/>
                                 </li>
                             @endforeach
                         </ol>
                     </section>
                 @endforeach
                 @if(!$hasNextActivity)
-                    @include("web.activities.partials.end-indicator", ['atLeastOneActivity' => $atLeastOneActivity, 'currentSeasonYear' => $currentSeasonYear])
+                    <x-web.activity.end-indicator :at-least-one-activity="$atLeastOneActivity" :current-season-year="$currentSeasonYear"/>
                 @endif
             </div>
         </div>

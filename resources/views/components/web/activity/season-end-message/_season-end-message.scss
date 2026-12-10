@@ -1,10 +1,10 @@
 @use '@/abstracts/mixins-activity';
-@use './activity_item' as activity;
+@use '@@/views/components/web/activity/styles/activity-item-variables' as activity;
 
 .season-end {
   @include mixins-activity.card-style;
   padding: 7px;
-  background-color: activity.$activity-highlight-bg;
+  background-color: activity.$highlight-background-color;
   margin-bottom: 25px;
 
   h4 {
@@ -26,8 +26,4 @@
       display: inline-block;
     }
   }
-}
-
-.end-indicator {
-  margin: 30px 0;
 }

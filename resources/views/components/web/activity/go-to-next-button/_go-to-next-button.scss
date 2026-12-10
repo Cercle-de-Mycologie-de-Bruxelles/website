@@ -1,13 +1,11 @@
-@use "timeline" as tl;
-
-$timeline-created-margin: calc((tl.$timeline-arrow-width - tl.$timeline-width) / 2);
+@use '@@/views/components/web/activity/styles/timeline-variables' as timeline;
 
 .go-to-next-btn{
   $icon-size: 1.4em;
   $icon-animation-amplitude: .3em;
 
   margin: 15px
-          calc(tl.$timeline-margin + $timeline-created-margin)
+          calc(timeline.$margin + timeline.$created-margin)
           5px;
   font-size: 1.25rem;
   display: inline-flex;
