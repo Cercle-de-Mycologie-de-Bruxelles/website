@@ -1,6 +1,6 @@
-@props(['title', 'class'])
+@props(['title'])
 
-<div class="info-group {{ $class ?? '' }}">
+<div {{ $attributes->class(['info-group']) }}>
     <h5 class="group-title">{{ $title }}</h5>
     <ul class="infos-container">
         {!! $slot !!}

@@ -104,7 +104,7 @@
                         <ol class="activities-list">
                             @foreach($activityGroup->activities as $activity)
                                 <li class="activity-wrapper" @if($activity->isNext) id="next" @endif>
-                                    <x-web.activity.activity-item :activity="$activity" :same-year="$sameYear"/>
+                                    <x-web.activity.item :activity="$activity" :same-year="$sameYear"/>
                                 </li>
                             @endforeach
                         </ol>

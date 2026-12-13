@@ -58,56 +58,57 @@
         </header>
         <div class="main-content">
             <div class="info-group-container">
-                <x-web.activity.info-group :title="'Où et quand ?'" class="where-when">
-                    <li class="info location">
-                        <img src="/assets/common/img/svg/location.svg" alt="">
-                        <a href="{{ $activity->meetingPoint->getMapsLink() }}" target="_blank">
+                <x-web.activity.item.info.group :title="'Où et quand ?'" class="where-when">
+
+                    <x-web.activity.item.info.item :svg-icon-path="'location.svg'">
+                        <a href="{{ $activity->meetingPoint->getMapsLink() }}" target="_blank" rel="noopener noreferrer">
                             Rdv&nbsp;: {{ $activity->meetingPoint->getFormatted() }}.
                         </a>
-                    </li>
-                    <li class="info">
-                        <img src="/assets/common/img/svg/clock.svg" alt="">
+                    </x-web.activity.item.info.item>
+
+                    <x-web.activity.item.info.item :svg-icon-path="'clock.svg'">
                         <span>Rdv à {{ displayHourTime($activity->start_date) }}</span>
-                    </li>
-                    <li class="info">
-                        <img src="/assets/common/img/svg/clock-duration.svg" alt="">
+                    </x-web.activity.item.info.item>
+
+                    <x-web.activity.item.info.item :svg-icon-path="'clock-duration.svg'">
                         <span>Dure environ {{ displayDuration($activity->duration) }}</span>
-                    </li>
-                </x-web.activity.info-group>
-                <x-web.activity.info-group :title="'Guide'" class="guide">
-                    <li class="info">
-                        <img src="/assets/common/img/svg/profile.svg" alt="">
+                    </x-web.activity.item.info.item>
+
+                </x-web.activity.item.info.group>
+                <x-web.activity.item.info.group :title="'Guide'" class="guide">
+
+                    <x-web.activity.item.info.item :svg-icon-path="'profile.svg'">
                         <span>{{ $activity->guide->name }}</span>
-                    </li>
+                    </x-web.activity.item.info.item>
+
                     @isset($activity->guide->phone)
-                        <li class="info">
-                            <img src="/assets/common/img/svg/phone.svg" alt="">
+                        <x-web.activity.item.info.item :svg-icon-path="'phone.svg'">
                             <a href="tel:{{ $activity->guide->phone }}">{!! formatPhoneNumber($activity->guide->phone) !!}</a>
-                        </li>
+                        </x-web.activity.item.info.item>
                     @endisset
-                </x-web.activity.info-group>
-                @if(count($activity->materials))
-                    <x-web.activity.info-group :title="'Matériel recommandé'" class="materials">
+
+                </x-web.activity.item.info.group>
+
+                @if(!$activity->materials->isEmpty())
+                    <x-web.activity.item.info.group :title="'Matériel recommandé'" class="materials">
                         @foreach($activity->materials as $material)
-                            <li class="info">
-                                <x-svg-icon :path="'materials/' . $material->icon"/>
+
+                            <x-web.activity.item.info.item :svg-icon-path="'materials/' . $material->icon">
                                 <span>{{ $material->name }}</span>
-                            </li>
+                            </x-web.activity.item.info.item>
+
                         @endforeach
-                    </x-web.activity.info-group>
+                    </x-web.activity.item.info.group>
                 @endif
-                @php
-                    $displayOtherInfoGroup = !$activity->harvest_allowed;
-                @endphp
-                @if($displayOtherInfoGroup)
-                    <x-web.activity.info-group :title="'Autres infos'" class="other">
-                        @if(!$activity->harvest_allowed)
-                            <li class="info">
-                                <x-svg-icon :path="'no-harvest.svg'"/>
-                                <span>Sans cueillette</span>
-                            </li>
-                        @endif
-                    </x-web.activity.info-group>
+
+                @if(!$activity->harvest_allowed)
+                    <x-web.activity.item.info.group :title="'Autres infos'" class="other">
+
+                        <x-web.activity.item.info.item :svg-icon-path="'no-harvest.svg'">
+                            <span>Sans cueillette</span>
+                        </x-web.activity.item.info.item>
+
+                    </x-web.activity.item.info.group>
                 @endif
             </div>
             <div class="description">
@@ -117,7 +118,7 @@
             </div>
             <div class="activity-actions">
                 @foreach($activity->links as $link)
-                    <x-web.activity.activity-item.link-button :url="$link->url" :text="$link->text"/>
+                    <x-web.activity.item.link-button :url="$link->url" :text="$link->text"/>
                 @endforeach
                 @if(!$hideActivity)
                     <x-web.activity.notify-button

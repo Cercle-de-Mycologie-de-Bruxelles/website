@@ -1,3 +1,7 @@
+// import child components styles
+@use './info/info';
+
+// import variables and mixins
 @use '@/abstracts/mixins-activity';
 @use '@@/views/components/web/activity/styles/activity-item-variables' as activity;
 
