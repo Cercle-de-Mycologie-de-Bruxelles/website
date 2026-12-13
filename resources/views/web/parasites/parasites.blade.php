@@ -26,9 +26,11 @@
             <p>
                 La sixième édition de la liste des champignons parasites des plantes déterminés par Arthur Vanderweyen
                 est disponible ci-dessous. Il s'agit d'un fichier PDF. Sa dernière mise à jour date de février 2020.
-                <a href="/ressources/parasites/Parasites%202020.pdf" id="list-btn" target="_blank">
+            </p>
+            <p id="list-btn-container">
+                <a href="/ressources/parasites/Parasites%202020.pdf" id="list-btn" class="cmb-btn" target="_blank">
                     Liste des champignons parasites des plantes (février&nbsp;2020)
-                    <img src="/assets/common/img/svg/new-tab.svg" alt="">
+                    <x-svg-icon path="new-tab.svg"/>
                 </a>
             </p>
             <p>
