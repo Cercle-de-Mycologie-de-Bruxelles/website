@@ -117,7 +117,7 @@
             </div>
             <div class="activity-actions">
                 @foreach($activity->links as $link)
-                    <x-web.activity.link-button :url="$link->url" :text="$link->text"/>
+                    <x-web.activity.activity-item.link-button :url="$link->url" :text="$link->text"/>
                 @endforeach
                 @if(!$hideActivity)
                     <x-web.activity.notify-button
