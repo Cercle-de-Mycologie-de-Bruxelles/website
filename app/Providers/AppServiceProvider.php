@@ -33,21 +33,7 @@ class AppServiceProvider extends ServiceProvider{
 		}
 
         Blade::directive('svgSymbol', function ($expression) {
-            return "<?php
-                \$args = [$expression];
-                \$path = \$args[0];
-                \$id = \$args[1];
-                
-                \$fullPath = resource_path('svg/' . \$path);
-                
-                if (File::exists(\$fullPath)) {
-                    \$content = File::get(\$fullPath);
-                    /* convert root svg tag to symbol tag with specified id */
-                    \$symbol = preg_replace('/<svg\b([^>]*)>/i', '<symbol id=\"' . \$id . '\" \$1>', \$content);
-                    \$symbol = str_replace('</svg>', '</symbol>', \$symbol);
-                    echo \$symbol;
-                }
-            ?>";
+            return "<?php echo \App\Support\SvgSymbolCompiler::compile($expression); ?>";
         });
 	}
 }
