@@ -1,5 +1,9 @@
 @use '@/abstracts/mixins-activity';
 
+:root{
+  --activity-note-a-link-color: #6570d5;
+}
+
 body > main > header {
   .title-wrapper {
     background-color: rgb(115, 168, 151); /* default */
@@ -54,24 +58,8 @@ body > main > header {
     padding: 0 25px;
     margin: 15px;
 
-    .tip {
-      // TODO: move to tip.scss
-      margin: 0 auto;
-      box-shadow: 3px 3px 5px 1px #00000080;
-
-      a {
-        font-weight: bold;
-        color: #6570d5;
-      }
-
-      &:not(:first-child) {
-        margin-top: 17px;
-      }
-
-      > img {
-        width: 3.5rem;
-        height: 3.5rem;
-      }
+    .note a {
+      color: var(--activity-note-a-link-color);
     }
   }
 }

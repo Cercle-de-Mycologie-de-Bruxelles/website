@@ -6,10 +6,6 @@
 
 @section('description', 'Découvrez quelles sont les prochaines activités du Cercle de Mycologie de Bruxelles')
 
-@pushonce('styles')
-    <link rel="stylesheet" href="/assets/common/css/tip.css">
-@endpushonce
-
 @pushonce('assets')
     @vite(['resources/scss/web/activities.scss', 'resources/js/web/activities.ts'])
 @endpushonce
@@ -39,9 +35,8 @@
         <h2 id="activity-title">Programme des activités {{ $currentSeasonYear}}</h2>
 
         <div id="warns-container">
-            <div class="tip">
-                <img src="/assets/common/img/svg/warning.svg" alt="">
-                <div>
+            @if($hasNextActivity)
+                <x-web.note :svg-icon-path="'warning.svg'">
                     <p>
                         Les excursions suivantes ne sont pas organisées par le Cercle de Mycologie de Bruxelles mais par
                         le
@@ -50,16 +45,15 @@
                         </a>
                         (voir aussi:
                         <a href="https://cercles-naturalistes.be" target="_blank" class="ital">
-                            Cercles des Naturalistes de Belgique
-                        </a>).
+                            Cercles des Naturalistes de Belgique</a>).
                     </p>
                     <p>
                         Si une inscription est demandée, rendez vous sur
                         <a href="https://cercles-naturalistes.be/cercles/cercle-cnb-bruxelles" target="_blank">la page
                             des activités du CNB</a>.
                     </p>
-                </div>
-            </div>
+                </x-web.note>
+            @endif
         </div>
 
         @php

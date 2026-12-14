@@ -6,7 +6,6 @@
 
 @pushonce('styles')
     <link rel="stylesheet" href="/assets/publications/publications.css">
-    <link rel="stylesheet" href="/assets/common/css/tip.css">
 @endpushonce
 
 @section('main-content')
@@ -17,19 +16,20 @@
                 <p>
                     La <i>Revue du Cercle de Mycologie de Bruxelles</i> a été publiée annuellement, de 2001 à 2010.
                     Elle contient des articles scientifiques inédits rédigés par les membres du&nbsp;Cercle
-                    <data id="ISSN" value="1781-8753">(ISSN N&deg; 1781-8753)</data>
-                    .
+                    <data id="ISSN" value="1781-8753">(ISSN N&deg; 1781-8753)</data>.
                 </p>
             </div>
-            <div class="tip">
-                <img src="/assets/common/img/svg/idea.svg" alt="" class="idea" draggable="false">
-                <p>Vous pouvez consulter les articles en cliquant sur leur titre.</p>
-            </div>
-            <div class="tip">
-                <img src="/assets/common/img/svg/idea.svg" alt="" class="idea" draggable="false">
-                <p>Les comptes-rendus des excursions réalisées après 2008 sont disponibles sur la <a
-                            href="{{ route('excursions', [], false) }}">page d'historique des excursions</a>.</p>
-            </div>
+            <x-web.note :svg-icon-path="'idea.svg'" class="small-icon">
+                <p>
+                    Vous pouvez consulter les articles en cliquant sur leur titre.
+                </p>
+            </x-web.note>
+            <x-web.note :svg-icon-path="'idea.svg'" class="small-icon">
+                <p>
+                    Les comptes-rendus des excursions réalisées après 2008 sont disponibles sur la
+                    <a href="{{ route('excursions', [], false) }}">page d'historique des excursions</a>.
+                </p>
+            </x-web.note>
         </div>
     </header>
     <div id="posts-container">
