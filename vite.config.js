@@ -16,10 +16,10 @@ export default defineConfig(({ mode }) => {
         plugins: [
             laravel({
                 input: [
-                    'resources/scss/app.scss',
-                    'resources/js/app.ts',
-                    'resources/scss/activities.scss',
-                    'resources/js/activities.ts',
+                    'resources/scss/web/web.scss',
+                    'resources/js/web/web.ts',
+                    'resources/scss/web/activities.scss',
+                    'resources/js/web/activities.ts',
                 ],
                 refresh: true,
             }),
