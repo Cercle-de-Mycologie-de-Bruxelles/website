@@ -2,10 +2,6 @@
 
 @section('description', 'Découvrez le Cercle de Mycologie de Bruxelles, où les passionnés des champignons se réunissent pour partager leurs connaissances et rester à jour avec les dernières actualités fongiques. Rejoignez notre communauté et explorez le monde mystérieux des champignons !')
 
-@pushonce('styles')
-    <link rel="stylesheet" href="/assets/home/home.css">
-@endpushonce
-
 @pushonce('additions')
     @if (config('services.google.site_verification'))
         <meta name="google-site-verification" content="{{ config('services.google.site_verification') }}">
@@ -35,16 +31,19 @@
     </x-web.home.carousel>
 
     @isset($nextActivity)
-        <x-web.banner-link
-            :grip="'Prochaine activité ' . strtolower(getFormattedDaysUntilStart($nextActivity))"
-            :title="$nextActivity->title"
-            :link="$nextActivity->getDetailLink()"
-        />
+        <div class="banner-link-container">
+            <x-web.banner-link
+                :grip="'Prochaine activité ' . strtolower(getFormattedDaysUntilStart($nextActivity))"
+                :title="$nextActivity->title"
+                :link="$nextActivity->getDetailLink()"
+                class="flip"
+            />
+        </div>
     @endisset
 
     <div class="description">
         <div class="img-container fade-in">
-            <img class="shape1" src="/images/groupe/gr2.jpg"
+            <img class="shape1" src="{{ asset('/images/groupe/gr2.jpg') }}"
                  alt="Photo d'un groupe de personnes membre du cercle de mycologie">
         </div>
         <section class="text-container slide-in right fade-in">
@@ -81,23 +80,24 @@
                 où chaque sortie et chaque discussion peut révéler des merveilles insoupçonnées.</p>
             <p>Alors, prêt à découvrir ce qui se cache sous vos pieds et à être émerveillé par le monde des champignons&nbsp;?
                 Visitez vite notre programme d'activités&nbsp;!</p>
-            <div id="member-btn-container">
-                <a href="{{ route('activities', [], false) }}" id="member-btn" class="cmb-btn">Programme des
-                    activités</a>
+            <div class="action-btn-container">
+                <a href="{{ route('activities', [], false) }}" class="action-btn cmb-btn">Programme des activités</a>
             </div>
         </section>
         <div class="img-container fade-in">
-            <img class="shape2" src="/images/Flammulina%20velutipes.JPG"
+            <img class="shape2" src="{{ asset('/images/Flammulina%20velutipes.JPG') }}"
                  alt="Photo des lames d'un Flammulina velutipes">
         </div>
     </div>
 
-    <x-web.banner-link
-        :grip="'À découvrir'"
-        :title="'Les champignons parasites des plantes'"
-        :link="route('parasites', [], false)"
-        :image="'/images/parasites/Uromyces dactylidis sur Ranunculus ficaria.JPG'"
-        :imageAlt="'Photo d\'un Uromyces dactylidis sur une feuille de Ranunculus ficaria'"
-        class="flip"
-    />
+    <div class="banner-link-container">
+        <x-web.banner-link
+            :grip="'À découvrir'"
+            :title="'Les champignons parasites des plantes'"
+            :link="route('parasites', [], false)"
+            :image="asset('/images/parasites/Uromyces dactylidis sur Ranunculus ficaria.JPG')"
+            :imageAlt="'Photo d\'un Uromyces dactylidis sur une feuille de Ranunculus ficaria'"
+            class="flip"
+        />
+    </div>
 @endsection

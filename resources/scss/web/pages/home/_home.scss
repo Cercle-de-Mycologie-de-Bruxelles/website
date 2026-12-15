@@ -1,0 +1,132 @@
+.banner-link-container {
+  max-width: 1035px;
+  margin: auto;
+}
+
+.description {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  padding: 0 25px;
+  overflow: hidden;
+  max-width: 1400px;
+
+  &.reverse-wrap {
+    flex-wrap: wrap-reverse;
+  }
+
+  .img-container {
+    flex: 1 1 400px;
+    text-align: center;
+    max-width: 500px;
+
+    img {
+      flex: 1;
+      width: 100%;
+
+      &.shape1 {
+        border-radius: 70% 30% 60% 40% / 70% 40% 60% 30%;
+      }
+
+      &.shape2 {
+        border-radius: 50% 50% 30% 70% / 40% 60% 40% 60%;
+      }
+    }
+  }
+
+  .text-container {
+    flex: 3 2;
+    margin: 0 20px;
+    max-width: 100%;
+
+    > *,
+    li {
+      margin: 0.7rem 0;
+    }
+
+    .highlight {
+      font-weight: 600;
+    }
+
+    h2,
+    h3 {
+      .highlight {
+        font: inherit;
+        font-style: italic;
+      }
+    }
+
+    h2 {
+      font-size: 1.8rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    ul {
+      padding-left: 17px;
+    }
+
+    p,
+    li {
+      text-align: justify;
+    }
+
+    .activity-name {
+      font-weight: 700;
+    }
+
+    p {
+      min-width: 280px;
+    }
+
+    .action-btn-container {
+      padding: 10px 0;
+    }
+
+    .action-btn {
+      display: block;
+      width: max-content;
+      padding: 14px;
+    }
+  }
+}
+
+.fade-in {
+  transition: opacity 1s ease-out;
+  opacity: 0;
+
+  .show & {
+    opacity: 1;
+  }
+}
+
+.slide-in {
+  transition: transform 1.5s ease-out;
+
+  &.left {
+    transform: translateX(-100%);
+  }
+
+  &.right {
+    transform: translateX(100%);
+  }
+
+  .show & {
+    transform: translateX(0);
+  }
+}
+
+.flip {
+  transform: scaleY(0);
+  transition: transform 0.4s ease;
+  transition-delay: 0.2s;
+
+  &.show {
+    transform: scaleY(1);
+  }
+}
