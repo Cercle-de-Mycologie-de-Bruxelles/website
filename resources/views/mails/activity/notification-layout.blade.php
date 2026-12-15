@@ -1,4 +1,4 @@
-@extends('mails.layout')
+@extends('mails.mail-layout')
 
 @section('receiveExplanation')
     Vous recevez cet e-mail car vous êtes inscrit aux notifications de cette activité.

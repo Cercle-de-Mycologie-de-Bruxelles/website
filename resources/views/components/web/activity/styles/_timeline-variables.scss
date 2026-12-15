@@ -1,0 +1,10 @@
+$margin: 13px;
+$width: 7px;
+$border-radius: calc($width / 2);
+$past-color: #ccd8e6;
+$future-color: #4b68d1ff;
+$marker-color: #042e46;
+$marker-width: 20px;
+$arrow-width: calc(2.4 * $width);
+
+$created-margin: calc(($arrow-width - $width) / 2); // the margin created by the arrow on the timeline

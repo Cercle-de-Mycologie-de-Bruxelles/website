@@ -1,0 +1,48 @@
+
+:root {
+  --note-background-color: #f5f5f5e0;
+  --note-border-accent-color: #555;
+}
+
+.note {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  background-color: var(--note-background-color);
+  border-left: 5px solid var(--note-border-accent-color);
+  border-radius: 5px;
+  box-shadow: 1px 3px 10px #00000080;
+
+  + .note {
+    margin-top: 9px;
+  }
+
+  > .icon {
+    height: 3.5rem;
+    flex-shrink: 0;
+    margin: 2px 0 2px 3px
+  }
+
+  &.small-icon {
+    > .icon {
+      height: 1.8rem;
+    }
+  }
+
+  .note-content {
+    padding: 10px 5px;
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    a {
+      font-weight: 700;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

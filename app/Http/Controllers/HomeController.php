@@ -15,6 +15,6 @@ class HomeController extends Controller{
 			$nextActivity = null; // don't display next
 		}
 
-		return view('pages.home.index', ['nextActivity' => $nextActivity]);
+		return view('web.home.home', ['nextActivity' => $nextActivity]);
 	}
 }

@@ -62,12 +62,12 @@ class SubscriptionController extends Controller{
 				], 200);
 			}else{
 				if($scope == 'activity'){
-					return view('pages.unsubscribe.unsubscribeActivity', [
+					return view('web.unsubscribe.unsubscribeActivity', [
 						'subscriberEmail' => $subscriber->email,
 						'activity' => Activity::find($req->query('activity'))
 					]);
 				}else{
-					return view('pages.unsubscribe.unsubscribeGlobal', [
+					return view('web.unsubscribe.unsubscribeGlobal', [
 						'subscriberEmail' => $subscriber->email,
 					]);
 				}

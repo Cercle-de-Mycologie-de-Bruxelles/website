@@ -16,6 +16,7 @@ main{
 	background-color: var(--record-bg-color);
 	border-radius: 7px;
 	max-width: 100%;
+	width: 100%;
 }
 .record ul{
 	list-style: none;

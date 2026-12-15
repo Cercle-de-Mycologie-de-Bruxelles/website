@@ -131,6 +131,8 @@ jobs:
             --filter='+ /config/***' \
             --filter='+ /database/***' \
             --filter='+ /lang/***' \
+            --filter='- /resources/**/*.scss' \
+            --filter='- /resources/**/*.ts' \
             --filter='+ /resources/***' \
             --filter='+ /routes/***' \
             --filter='- *' \
