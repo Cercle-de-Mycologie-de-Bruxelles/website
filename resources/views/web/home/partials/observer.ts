@@ -2,7 +2,7 @@
  * Initializes and manages the intersection observer for elements to show.
  */
 export function initObserver(): void {
-    const eltsToShow = document.querySelectorAll('.description, .interesting.flip');
+    const eltsToShow = document.querySelectorAll('.description, .flip');
 
     if(typeof window.IntersectionObserver !== 'undefined'){
         /**

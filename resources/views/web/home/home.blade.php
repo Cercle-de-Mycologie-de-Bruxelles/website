@@ -35,18 +35,11 @@
     </x-web.home.carousel>
 
     @isset($nextActivity)
-        <article class="interesting flip">
-            <a href="{{ $nextActivity->getDetailLink() }}" class="main-wrapper">
-                <div class="content-wrapper">
-                    <div class="text-container">
-                        <p class="grip">Prochaine
-                            activité {{ strtolower(getFormattedDaysUntilStart($nextActivity)) }}</p>
-                        <h2>{{ $nextActivity->title }}</h2>
-                    </div>
-                    <img src="/assets/common/img/svg/next-arrow.svg" alt="">
-                </div>
-            </a>
-        </article>
+        <x-web.banner-link
+            :grip="'Prochaine activité ' . strtolower(getFormattedDaysUntilStart($nextActivity))"
+            :title="$nextActivity->title"
+            :link="$nextActivity->getDetailLink()"
+        />
     @endisset
 
     <div class="description">
@@ -99,17 +92,12 @@
         </div>
     </div>
 
-    <article class="interesting flip top-space">
-        <a href="{{ route('parasites', [], false) }}" class="main-wrapper">
-            <div class="illustration"
-                 style="background-image: url('/images/parasites/Uromyces%20dactylidis%20sur%20Ranunculus%20ficaria.JPG');"></div>
-            <div class="content-wrapper">
-                <div class="text-container">
-                    <p class="grip">À découvrir</p>
-                    <h2>Les champignons parasites des plantes</h2>
-                </div>
-                <img src="/assets/common/img/svg/next-arrow.svg" alt="">
-            </div>
-        </a>
-    </article>
+    <x-web.banner-link
+        :grip="'À découvrir'"
+        :title="'Les champignons parasites des plantes'"
+        :link="route('parasites', [], false)"
+        :image="'/images/parasites/Uromyces dactylidis sur Ranunculus ficaria.JPG'"
+        :imageAlt="'Photo d\'un Uromyces dactylidis sur une feuille de Ranunculus ficaria'"
+        class="flip"
+    />
 @endsection
