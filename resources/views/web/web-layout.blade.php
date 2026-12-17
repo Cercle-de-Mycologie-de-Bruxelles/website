@@ -46,7 +46,7 @@
     <x-web.cookie-banner/>
 @endif
 
-<x-web.header/>
+<x-web.header.legacy/>
 
 <main>
     @yield('main-content')
