@@ -52,7 +52,7 @@
 	display: flex;
 	cursor: pointer;
 	width: 200px;
-	z-index: 10000;
+	z-index: 600;
 }
 .viewerNav.disable{
 	visibility: hidden;
@@ -99,7 +99,7 @@
 	height: max-content;
 	align-self: start;
 	justify-self: end;
-	z-index: 100000;
+	z-index: 700;
 }
 #viewerButtons button{
 	margin: 5px;
