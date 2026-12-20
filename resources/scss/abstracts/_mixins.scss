@@ -1,0 +1,7 @@
+@use 'variables' as vars;
+
+@mixin mobile-view {
+  @media screen and (width <= vars.$mobile-view-threshold) {
+    @content
+  }
+}

@@ -1,0 +1,185 @@
+@use '@/abstracts/variables' as vars;
+@use '@/abstracts/mixins' as *;
+@use './logo/logo' as logo;
+
+$navbar-height: 85px;
+$navbar-spacing: 15px;
+$navbar-bar-height: $navbar-height - $navbar-spacing * 2;
+$links-padding: $navbar-spacing - 3px;
+$link-border-radius: 15px;
+
+:root {
+  --navbar-height: #{$navbar-height};
+  --navbar-background-color: #f8f9fa;
+  --navbar-bottom-border-color: #e5e7eb;
+
+  --navbar-burger-color: #{logo.$text-blue};
+  --navbar-burger-hover-color: #0000ff;
+  --navbar-burger-hover-background-color: #e5e8f6;
+  --navbar-burger-hover-border-color: #d9d9f6;
+
+  --navbar-link-color: #f6f6f6;
+  --navbar-link-background-color: #{logo.$text-blue};
+  --navbar-link-hover-background-color: #192f7e;
+  --navbar-link-current-hover-background-color: #e3e3e3;
+
+  --navbar-links-shadow-color: #00000040
+}
+
+@mixin navbar-colors {
+  background-color: var(--navbar-background-color);
+  border-bottom: solid 1px var(--navbar-bottom-border-color);
+}
+
+.navbar {
+  @include navbar-colors;
+  display: flex;
+
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 99;
+
+  &__content {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: $navbar-spacing;
+    gap: 5px;
+
+    @include mobile-view {
+      flex-direction: column;
+      gap: $navbar-spacing;
+    }
+  }
+
+  &__bar {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    max-width: vars.$layout-max-width;
+    height: $navbar-bar-height;
+    z-index: 10;
+
+    @include mobile-view {
+      flex: initial;
+      width: 100%;
+    }
+  }
+
+  &__toggle-burger {
+    display: none;
+    padding: 7px;
+    border: solid 3px transparent;
+    border-radius: $link-border-radius;
+    position: relative;
+
+    .icon {
+      width: 2.5em;
+      color: var(--navbar-burger-color);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--navbar-burger-hover-color);
+      background-color: var(--navbar-burger-hover-background-color);
+      border-color: var(--navbar-burger-hover-border-color);
+    }
+
+    @include mobile-view {
+      display: inline-flex;
+    }
+
+    /* give larger hitbox to tap button */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -15px;
+    }
+  }
+
+  /* handle burger button icon switch */
+  &:has(.navbar__menu.active) .navbar__toggle-burger .burger-icon,
+  &:not(:has(.navbar__menu.active)) .navbar__toggle-burger .close-icon {
+    display: none;
+  }
+
+  &__menu {
+    @include mobile-view {
+      position: absolute;
+      inset: $navbar-height 0 auto;
+
+      &:not(.active) {
+        visibility: hidden;
+      }
+    }
+  }
+
+  &__links {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+    gap: 4px;
+
+    @include mobile-view {
+      @include navbar-colors;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0 $links-padding $links-padding;
+      gap: 2px;
+      box-shadow: 0 15px 15px var(--navbar-links-shadow-color);
+    }
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: row;
+    font-size: 1.5em;
+    font-weight: 700;
+    font-family: Nunito, Montserrat, Arial, Helvetica, sans-serif;
+    color: var(--navbar-link-color);
+    background-color: var(--navbar-link-background-color);
+    padding: 9px 15px;
+    gap: 12px;
+    border: solid 3px transparent;
+    border-radius: $link-border-radius;
+    text-wrap: nowrap;
+
+    &.current {
+      color: var(--navbar-link-background-color);
+      background-color: var(--navbar-link-color);
+      border-color: var(--navbar-link-background-color);
+
+      &:hover {
+        background-color: var(--navbar-link-current-hover-background-color);
+      }
+    }
+
+    &:hover {
+      text-decoration: underline;
+      background-color: var(--navbar-link-hover-background-color);
+    }
+
+    @include mobile-view {
+      padding: 14px 24px;
+    }
+
+    &--icon {
+      display: none;
+      width: 1.5em;
+
+      @include mobile-view {
+        display: inline-block;
+      }
+    }
+
+    &--text {
+      font: inherit;
+    }
+  }
+}

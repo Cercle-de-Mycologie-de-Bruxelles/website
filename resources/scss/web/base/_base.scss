@@ -1,3 +1,4 @@
+@use '@/abstracts/mixins';
 @use '@/abstracts/variables' as *;
 
 // base layout and typography styles
@@ -42,15 +43,12 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
-html, body {
-  height: 100%;
-  color: $basic-text-color;
-}
-
 body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 100vh;
+  color: $basic-text-color;
 
   & > main {
     flex-grow: 1;
@@ -58,7 +56,6 @@ body {
     padding-bottom: 100px;
   }
 
-  & > header > div,
   & > main,
   & > footer {
     margin: auto;
@@ -76,6 +73,16 @@ body {
 
 .bold {
   font-weight: 680;
+}
+
+.app-shell {
+  max-width: $layout-max-width;
+  margin-inline: auto;
+}
+
+.app-container {
+  max-width: $content-max-width;
+  margin-inline: auto;
 }
 
 button {
@@ -107,8 +114,8 @@ nav a {
   line-height: 1em;
 }
 
-@media screen and (max-width: 1375px) {
+@include mixins.mobile-view {
   * {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 }

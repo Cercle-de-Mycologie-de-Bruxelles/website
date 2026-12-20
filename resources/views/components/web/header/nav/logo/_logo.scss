@@ -1,0 +1,34 @@
+$text-blue: #2338b5;
+$text-yellow: #d99b16;
+
+:root {
+  --logo-text-blue: #{$text-blue};
+  --logo-text-yellow: #{$text-yellow};
+}
+
+.logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .3rem;
+
+  img {
+    height: 4rem;
+  }
+
+  &__text-row {
+    font-family: Montserrat, Arial, Helvetica, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-wrap: nowrap;
+    color: var(--logo-text-blue);
+    line-height: .85;
+  }
+
+  &__particle {
+    font-size: .7em;
+    font-weight: 700;
+    color: var(--logo-text-yellow);
+    margin-left: -.25em;
+  }
+}

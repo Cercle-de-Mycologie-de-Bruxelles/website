@@ -33,7 +33,6 @@ body{
 	flex-direction: column;
 	align-items: center;
 }
-body > header > div,
 body > main,
 body > footer{ /* Limit height to 2400px and center */
 	margin: auto;

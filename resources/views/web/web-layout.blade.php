@@ -26,19 +26,12 @@
     <link rel="shortcut icon" type="image/png" sizes="64x64" href="/assets/common/img/icon64.png">
     <link rel="shortcut icon" type="image/png" sizes="256x256" href="/assets/common/img/icon256.png">
     <link rel="apple-touch-icon" sizes="256x256" href="/assets/common/img/icon256.png">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap">
     @stack('styles')
 
     @vite(['resources/js/web/web.ts', 'resources/scss/web/web.scss'])
     @stack('assets')
 </head>
 <body>
-@hasStack('svgSymbols')
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-        @stack('svgSymbols')
-    </svg>
-@endif
-
 @if(config('app.debug'))
     <x-debug/>
 @endif
@@ -46,7 +39,7 @@
     <x-web.cookie-banner/>
 @endif
 
-<x-web.header.legacy/>
+<x-web.header/>
 
 <main>
     @yield('main-content')
@@ -55,8 +48,12 @@
 <x-web.footer/>
 
 @stack('dialogs')
-
-<script src="/assets/common/js/navbar.js"></script>
 @stack('scripts')
+
+@hasStack('svgSymbols')
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        @stack('svgSymbols')
+    </svg>
+@endif
 </body>
 </html>
