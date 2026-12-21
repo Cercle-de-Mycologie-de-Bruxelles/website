@@ -1,3 +1,4 @@
+@use './cmb-button';
 @use '@/abstracts/mixins';
 @use '@/abstracts/variables' as *;
 
@@ -15,10 +16,6 @@ html{
   --cmb-red: #{$cmb-red};
   --cmb-blue-hover: #{$cmb-blue-hover};
   --cmb-lightblue: #{$cmb-lightblue};
-  --cmb-btn-outline-color: #{$cmb-btn-outline-color};
-  --cmb-btn-padding: #{$cmb-btn-padding};
-  --cmb-btn-padding-large: #{$cmb-btn-padding-large};
-  --cmb-btn-border-radius: #{$cmb-btn-border-radius};
 }
 
 * {
@@ -88,30 +85,6 @@ body {
 button {
   display: block;
   cursor: pointer;
-}
-
-.cmb-btn {
-  background-color: $cmb-blue;
-  color: $cmb-white;
-  padding: $cmb-btn-padding;
-  border-radius: $cmb-btn-border-radius;
-  cursor: pointer;
-  text-align: center;
-
-  &:hover,
-  &:focus {
-    background-color: $cmb-blue-hover;
-    text-decoration: none;
-  }
-
-  &:focus {
-    outline: solid 2px $cmb-btn-outline-color;
-  }
-}
-
-nav a {
-  font-family: Nunito, Montserrat, Arial, Helvetica, sans-serif;
-  line-height: 1em;
 }
 
 @include mixins.mobile-view {

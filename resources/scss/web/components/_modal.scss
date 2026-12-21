@@ -1,4 +1,5 @@
 @use '@/abstracts/variables' as *;
+@use '@/web/base/cmb-button' as cmb-btn;
 
 dialog.modal {
   margin: auto;
@@ -13,7 +14,7 @@ dialog.modal {
   > .modal-content {
     $padding: 21px;
     background-color: $basic-bg-color;
-    border-radius: calc($padding + $cmb-btn-border-radius);
+    border-radius: calc($padding + cmb-btn.$border-radius);
     box-shadow: 1px 3px 10px #00000080;
     padding: $padding;
     max-width: 725px;
@@ -45,7 +46,7 @@ dialog.modal {
     .close-btn {
       border: solid 2px $cmb-gray;
       color: $cmb-gray;
-      border-radius: $cmb-btn-border-radius;
+      border-radius: cmb-btn.$border-radius;
       transition: background-color .3s,
       border .3s,
       color .3s;

@@ -1,7 +1,23 @@
 @use 'variables' as vars;
 
+/// Applies styles at mobile viewport sizes.
 @mixin mobile-view {
   @media screen and (width <= vars.$mobile-view-threshold) {
+    @content
+  }
+}
+
+/// Applies styles at desktop breakpoint and up.
+@mixin desktop-view {
+  @media screen and (width > vars.$mobile-view-threshold) {
+    @content
+  }
+}
+
+/// Applies styles on hover and keyboard focus.
+@mixin interact {
+  &:hover,
+  &:focus-visible {
     @content
   }
 }

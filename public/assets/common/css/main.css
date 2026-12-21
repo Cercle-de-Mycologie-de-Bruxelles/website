@@ -51,32 +51,11 @@ button{
 	display: block;
 	cursor: pointer;
 }
-.cmb-btn{
-	background-color: var(--cmb-blue);
-	color: var(--cmb-white);
-	padding: var(--cmb-btn-padding);
-	border-radius: var(--cmb-btn-border-radius);
-	cursor: pointer;
-}
-.cmb-btn:hover,
-.cmb-btn:focus{
-	background-color: var(--cmb-blue-hover);
-	text-decoration: none;
-}
-.cmb-btn:focus{
-	outline: solid 2px var(--cmb-btn-outline-color);
-}
 
 /* ScrollBar */
 html{
 	scrollbar-width: thin;
 	scrollbar-color: var(--scrollbar-color) var(--basic-bg-color);
-}
-
-/* Navbar links */
-nav a{
-	font-family: Nunito, Montserrat, Arial, Helvetica, sans-serif;
-	line-height: 1em;
 }
 
 /* mobile view */
