@@ -1,3 +1,5 @@
+@props(['simplified' => false])
+
 @php
     // temporary
     $directory = public_path('images/hero/home');
@@ -14,8 +16,10 @@
         : null;
 @endphp
 
-<x-web.header.hero
-        :title="'Activités 2026'"
-        :background-image="asset($randomImage)"
-/>
-<x-web.header.nav :links="$navigationLinks"/>
+@if(!$simplified)
+    <x-web.header.hero
+            :title="'Activités 2026'"
+            :background-image="asset($randomImage)"
+    />
+@endif
+<x-web.header.nav :links="$navigationLinks" :simplified="$simplified"/>

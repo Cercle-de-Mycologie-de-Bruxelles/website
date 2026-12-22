@@ -62,6 +62,10 @@ $links-divider-border-style: 2px solid var(--navbar-links-divider-color);
     height: $navbar-bar-height;
     z-index: 10;
 
+    &.simplified {
+      justify-content: center;
+    }
+
     @include mix.mobile-view {
       flex: initial;
       width: 100%;

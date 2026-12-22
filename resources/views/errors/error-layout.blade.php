@@ -19,22 +19,7 @@
 @if(config('app.debug'))
     <x-debug/>
 @endif
-<header>
-    <div>
-        <div id="topTitle">
-            <a href="/" id="title">
-                <img srcset="/assets/common/img/icon256.png 256w,
-								 /assets/common/img/icon1500.png 1500w"
-                     sizes="(max-width: 420px) 1500px,
-								 256px"
-                     src="/assets/common/img/icon256.png" alt="">
-                <h1>
-                    <span class="word">Cercle</span><span class="particle"> de </span><span class="word">Mycologie</span><span class="particle"> de </span><span class="word">Bruxelles</span>
-                </h1>
-            </a>
-        </div>
-    </div>
-</header>
+<x-web.header :simplified="true"/>
 <main class="error-main">
     <div id="error-wrapper">
         <section id="error-container">
