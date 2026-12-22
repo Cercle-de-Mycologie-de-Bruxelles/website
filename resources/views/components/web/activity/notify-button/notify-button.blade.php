@@ -29,7 +29,7 @@
 <div class="notify-btn-wrapper">
     <button
             type="button"
-            class="cmb-btn notify-btn"
+            class="notify-btn cmb-btn inverted"
             data-target-id="{{ $targetId }}"
             data-target-title="{{ $targetTitle }}"
             data-notification-type="{{ $notificationType }}"

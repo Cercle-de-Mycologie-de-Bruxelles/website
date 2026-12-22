@@ -3,6 +3,7 @@
 $color: #f5f5f5;
 $background-color: #2e4dc0;
 $hover-background-color: #4d65bd;
+$inverted-hover-background-color: #e3e3e3;
 $outline-color: #90a4ae;
 $padding: 7px;
 $padding-large: 14px;
@@ -12,6 +13,7 @@ $border-radius: 8px;
   --cmb-btn-color: #{$color};
   --cmb-btn-background-color: #{$background-color};
   --cmb-btn-hover-background-color: #{$hover-background-color};
+  --cmb-btn-inverted-hover-background-color: #{$inverted-hover-background-color};
   --cmb-btn-outline-color: #{$outline-color};
 }
 
@@ -19,6 +21,7 @@ $border-radius: 8px;
   color: var(--cmb-btn-color);
   background-color: var(--cmb-btn-background-color);
   padding: $padding;
+  border: solid 2px transparent;
   border-radius: $border-radius;
   cursor: pointer;
   text-align: center;
@@ -31,4 +34,14 @@ $border-radius: 8px;
   &:focus {
     outline: solid 2px var(--cmb-btn-outline-color);
   }
+
+    &.inverted {
+        color: var(--cmb-btn-background-color);
+        background-color: var(--cmb-btn-color);
+        border: solid 2px var(--cmb-btn-background-color);
+
+        @include mix.interact {
+          background-color: var(--cmb-btn-inverted-hover-background-color);
+        }
+    }
 }
