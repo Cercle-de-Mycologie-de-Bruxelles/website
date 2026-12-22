@@ -334,7 +334,7 @@ div.toggle.active > button{
 		bottom: -150px; /* avoid white space when scrolling up on mobile (when browser bar disappears) */
 		padding-bottom: 150px;
 		left: calc(-1 * var(--nav-mobile-width));
-		z-index: 150;
+		z-index: 5;
 		transition: left .3s ease-in-out,
 					box-shadow .6s;
 		font-size: 1.5rem;

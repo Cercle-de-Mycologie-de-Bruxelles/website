@@ -88,12 +88,26 @@ document.addEventListener('keydown', (e: KeyboardEvent) => {
     }
 });
 
-const panelLeft: HTMLElement | null = document.getElementById('nav-container');
-const revealBtn: HTMLElement | null = document.getElementById("reveal-btn");
-const foraysContainer: HTMLElement | null = document.getElementById('forays-container');
+const panelLeft: HTMLElement = document.getElementById('nav-container') as HTMLElement;
+const revealBtn: HTMLElement = document.getElementById("reveal-btn") as HTMLElement;
+const foraysContainer: HTMLElement = document.getElementById('forays-container') as HTMLElement;
+const navbar: HTMLElement = document.getElementById('main-navbar') as HTMLElement;
+
+function ensurePanelLeftVisible() {
+    if (panelLeft.classList.contains('active')) {
+        let navbarTop = navbar.getBoundingClientRect().top;
+        if (navbarTop > 0) {
+            window.scrollTo({
+                top: navbarTop + window.scrollY,
+                behavior: 'smooth'
+            });
+        }
+    }
+}
 
 revealBtn?.addEventListener('click', () => {
-    panelLeft?.classList.toggle('active');
+    panelLeft.classList.toggle('active');
+    ensurePanelLeftVisible();
 });
 
 foraysContainer?.addEventListener('click', () => {
@@ -130,6 +144,7 @@ document.addEventListener('touchend', () => {
         isDragging = false;
         if (moveX > 50) {
             panelLeft?.classList.add('active');
+            ensurePanelLeftVisible();
         } else if (moveX < -50) {
             panelLeft?.classList.remove('active');
         }

@@ -1,6 +1,6 @@
 @props(['links' => [], 'simplified' => false])
 
-<nav class="navbar">
+<nav class="navbar" id="main-navbar">
     <div class="navbar__content app-shell">
         <div @class([
             'navbar__bar',
