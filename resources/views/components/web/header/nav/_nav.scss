@@ -6,6 +6,7 @@ $navbar-height: 85px;
 $navbar-spacing: 15px;
 $navbar-bar-height: $navbar-height - $navbar-spacing * 2;
 $link-border-radius: 15px;
+$link-current-font-weight: 700;
 $links-spacing: 4px;
 $links-mobile-view-spacing: 2px;
 $links-menu-padding: $navbar-spacing - 3px;
@@ -93,7 +94,7 @@ $links-divider-border-style: 2px solid var(--navbar-links-divider-color);
       display: inline-flex;
     }
 
-    /* give larger hitbox to tap button */
+    // give larger hitbox to tap button
     &::after {
       content: '';
       position: absolute;
@@ -101,7 +102,7 @@ $links-divider-border-style: 2px solid var(--navbar-links-divider-color);
     }
   }
 
-  /* handle burger button icon switch */
+  // handle burger button icon switch
   &:has(.navbar__menu.active) .navbar__toggle-burger .burger-icon,
   &:not(:has(.navbar__menu.active)) .navbar__toggle-burger .close-icon {
     display: none;
@@ -170,7 +171,7 @@ $links-divider-border-style: 2px solid var(--navbar-links-divider-color);
     }
 
     &.current {
-      font-weight: 800;
+      font-weight: $link-current-font-weight;
     }
 
     @include mix.interact {
@@ -188,7 +189,19 @@ $links-divider-border-style: 2px solid var(--navbar-links-divider-color);
     }
 
     &--text {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
       font: inherit;
+
+      // keep dimensions when font weight changes
+      &::after {
+        content: attr(data-text);
+        font-weight: $link-current-font-weight;
+        height: 0;
+        overflow: hidden;
+      }
     }
 
     --arrow-offset: 0;

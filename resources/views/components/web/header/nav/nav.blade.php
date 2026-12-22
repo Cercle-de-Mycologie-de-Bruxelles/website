@@ -33,7 +33,7 @@
                                     ])>
 
                                 <x-svg-icon :path="$link->icon" class="navbar__link--icon"/>
-                                <span class="navbar__link--text">
+                                <span class="navbar__link--text" data-text="{{ $link->label }}">
                                     {{ $link->label }}
                                 </span>
                                 <x-svg-icon :path="'arrow.svg'" class="navbar__link--icon-arrow"/>
