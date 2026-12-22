@@ -18,4 +18,4 @@
         :title="'Activités 2026'"
         :background-image="asset($randomImage)"
 />
-<x-web.header.nav/>
+<x-web.header.nav :links="$navigationLinks"/>

@@ -1,3 +1,5 @@
+@props(['links' => []])
+
 <nav class="navbar">
     <div class="navbar__content app-shell">
         <div class="navbar__bar">
@@ -9,30 +11,27 @@
                 </button>
             </div>
         </div>
-        <div class="navbar__menu">
+        <div class="navbar__menu" aria-label="Menu de navigation">
             <ul class="navbar__links">
-                @php
-                // temporary
-                    $links = [
-                        ['Accueil', route('home', [], false), 'page-icons/home.svg'],
-                        ['Activités', route('activities', [], false), 'calendar.svg'],
-                        ['Identifications', '#', 'page-icons/identification.svg'],
-                        ['Ressources & Archives', route('publications', [], false), 'page-icons/archives.svg'],
-                        ['Relevés', route('excursions', [], false), 'page-icons/inventory.svg']
-                    ]
-                @endphp
-                @foreach($links as $link_info)
+                @foreach($links as $link)
                     <li class="navbar__link-wrapper">
-                        <a href="{{ $link_info[1] }}"
-                               @class([
+
+                        @php($isCurrent = $link->isCurrentPage())
+                        <a href="{{ $link->url() }}"
+                                @if($isCurrent)
+                                    aria-current="page"
+                                @endif
+                                @class([
                                    'navbar__link',
-                                   'current' => $loop->first
+                                   'current' => $isCurrent
                                 ])>
-                            <x-svg-icon :path="$link_info[2]" class="navbar__link--icon"/>
+
+                            <x-svg-icon :path="$link->icon" class="navbar__link--icon"/>
                             <span class="navbar__link--text">
-                                {{ $link_info[0] }}
+                                {{ $link->label }}
                             </span>
                             <x-svg-icon :path="'arrow.svg'" class="navbar__link--icon-arrow"/>
+
                         </a>
                     </li>
                 @endforeach

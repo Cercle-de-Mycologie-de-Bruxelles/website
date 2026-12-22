@@ -41,7 +41,15 @@
 			<div id="links">
 				<div id="utils">
 					<h2>Liens utiles</h2>
-					<x-web.common.nav-links display-home/>
+					<ul>
+						@foreach($navigationLinks as $link)
+							<li>
+								<a href="{{ $link->url() }}">
+									{{ $link->label }}
+								</a>
+							</li>
+						@endforeach
+					</ul>
 				</div>
 				<div id="legal">
 					<a href="#credit">Crédits</a>

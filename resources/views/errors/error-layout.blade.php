@@ -58,14 +58,25 @@
         </section>
         <section id="choices">
             <div>
-                <a href="{{ route('home', [], false) }}" class="home-btn cmb-btn">Aller à la page d'accueil</a>
+                <a href="{{ $navigationLinks['home']->url() }}" class="home-btn cmb-btn">Aller à la page d'accueil</a>
             </div>
             <p>
                 Vous cherchez quelque chose de spécifique?<br>
                 Consultez notre liste de pages populaires ci-dessous&nbsp;:
             </p>
             <nav>
-                <x-web.common.nav-links display-parasites/>
+                <ul>
+                    @foreach($navigationLinks as $link)
+                        @if($link->route === 'home')
+                            @continue
+                        @endif
+                        <li>
+                            <a href="{{ $link->url() }}">
+                                {{ $link->label }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             </nav>
         </section>
     </div>
