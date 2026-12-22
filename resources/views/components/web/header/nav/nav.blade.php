@@ -32,6 +32,7 @@
                             <span class="navbar__link--text">
                                 {{ $link_info[0] }}
                             </span>
+                            <x-svg-icon :path="'arrow.svg'" class="navbar__link--icon-arrow"/>
                         </a>
                     </li>
                 @endforeach
