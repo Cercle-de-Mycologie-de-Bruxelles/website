@@ -6,7 +6,7 @@ $navbar-height: 85px;
 $navbar-spacing: 15px;
 $navbar-bar-height: $navbar-height - $navbar-spacing * 2;
 $link-border-radius: 15px;
-$link-current-font-weight: 700;
+$link-current-font-weight: 750;
 $links-spacing: 4px;
 $links-mobile-view-spacing: 2px;
 $links-menu-padding: $navbar-spacing - 3px;
@@ -195,12 +195,14 @@ $links-divider-border-style: 2px solid var(--navbar-links-divider-color);
       position: relative;
       font: inherit;
 
-      // keep dimensions when font weight changes
-      &::after {
-        content: attr(data-text);
-        font-weight: $link-current-font-weight;
-        height: 0;
-        overflow: hidden;
+      @include mix.desktop-view {
+        // keep dimensions when font weight changes
+        &::after {
+          content: attr(data-text);
+          font-weight: $link-current-font-weight;
+          height: 0;
+          overflow: hidden;
+        }
       }
     }
 
