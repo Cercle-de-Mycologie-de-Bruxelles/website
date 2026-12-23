@@ -41,7 +41,7 @@
         </div>
     @endisset
 
-    <div class="description">
+    <div class="home__description">
         <div class="img-container fade-in">
             <img class="shape1" src="{{ asset('/images/groupe/gr2.jpg') }}"
                  alt="Photo d'un groupe de personnes membre du cercle de mycologie">
@@ -65,7 +65,7 @@
         </section>
     </div>
 
-    <div class="description reverse-wrap">
+    <div class="home__description reverse-wrap">
         <section class="text-container slide-in left fade-in">
             <h2>Mais en fait, c'est quoi la <span class="highlight">mycologie</span>&nbsp;?</h2>
             <p>La <span class="highlight">mycologie</span> est l'étude des champignons dans toutes leurs formes et leurs
