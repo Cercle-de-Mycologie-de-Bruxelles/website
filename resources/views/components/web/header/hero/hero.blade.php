@@ -15,9 +15,9 @@
             >
             @if($isCatalog)
                 <figcaption class="hero__caption">
-                    <span class="hero__caption-title">{{ $title }}</span>
+                    <span class="hero__caption-item hero__caption-item-title">{{ $title }}</span>
                     @if($imageAuthor)
-                        <span class="hero__caption-author">Photo&nbsp;: {{ $imageAuthor }}</span>
+                        <span class="hero__caption-item hero__caption-item-author">Photo&nbsp;: {{ $imageAuthor }}</span>
                     @endif
                 </figcaption>
             @endif

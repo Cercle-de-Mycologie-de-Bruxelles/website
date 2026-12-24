@@ -15,8 +15,12 @@
     <link rel="preload" as="image" href="/images/groupe/gr2.jpg">
 @endpushonce
 
-@section('main-content')
+@section('headerTitle', $hero['title'] ?? '')
+@section('headerImageUrl', $hero['url'] ?? '')
+@section('headerImageAuthor', $hero['author'] ?? '')
+@section('isCatalog', true)
 
+@section('main-content')
     @isset($nextActivity)
         <div class="banner-link-container">
             <x-web.banner-link
