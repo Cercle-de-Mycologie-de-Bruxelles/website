@@ -9,7 +9,6 @@
     <link rel="canonical" href="{{ config('app.canonical_url') }}">
     <meta name="keywords"
           content="Cercle de Mycologie de Bruxelles, cmb, Mycologie Belgique, Sorties mycologiques, Champignons Bruxelles, champi bruxelles, champi bxl, bxl, champi, bruxelles, belgique, mycologie, mycologique, champignon, Forêts de Bruxelles, Réserves naturelles Belgique, Cueillette de champignons, Excursions mycologiques, Brabant Wallon, Flore et faune de Belgique, Activités de plein air Bruxelles, Identification de champignons, Éducation environnementale, Mycologie amateur, Sciences naturelles Belgique, Activités écologiques Bruxelles, Cercle scientifique Belgique, Mycologues belges, Botanique Bruxelles">
-    <link rel="preload" as="image" href="/images/groupe/ParticipantsAuderghem28092025.JPG">
     <link rel="preload" as="image" href="/images/parasites/P.%20albescens.jpg">
     <link rel="preload" as="image" href="/images/parasites/Uromyces%20dactylidis%20sur%20Ranunculus%20ficaria.JPG">
     <link rel="preload" as="image" href="/images/Flammulina%20velutipes.JPG">
@@ -17,18 +16,6 @@
 @endpushonce
 
 @section('main-content')
-    <x-web.home.carousel>
-        <x-web.home.carousel-item
-                :route="route('excursions', [], false)"
-                image="/images/groupe/ParticipantsAuderghem28092025.JPG"
-                title="Voir les comptes-rendus des sorties 2026"
-        />
-        <x-web.home.carousel-item
-                :route="route('parasites', [], false)"
-                image="/images/parasites/P.%20albescens.jpg"
-                title="Article: Les champignons parasites des plantes"
-        />
-    </x-web.home.carousel>
 
     @isset($nextActivity)
         <div class="banner-link-container">
@@ -86,7 +73,7 @@
         </section>
         <div class="img-container fade-in">
             <img class="shape2" src="{{ asset('/images/Flammulina%20velutipes.JPG') }}"
-                 alt="Photo des lames d'un Flammulina velutipes">
+                 alt="Photo des lames d'un Flammulina velutipes" loading="lazy">
         </div>
     </div>
 

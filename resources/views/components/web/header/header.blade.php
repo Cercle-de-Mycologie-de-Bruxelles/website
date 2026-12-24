@@ -1,25 +1,21 @@
-@props(['simplified' => false])
-
-@php
-    // temporary
-    $directory = public_path('images/hero/home');
-    $extensions = ['jpg', 'jpeg', 'png', 'gif'];
-
-    $files = File::exists($directory)
-        ? collect(File::files($directory))->filter(
-            fn ($file) => in_array(strtolower($file->getExtension()), $extensions, true)
-        )
-        : collect();
-
-    $randomImage = $files->isNotEmpty()
-        ? 'images/hero/home/' . $files->random()->getFilename()
-        : null;
-@endphp
+@props([
+    'title' => '',
+    'imageUrl' => '',
+    'imageAuthor' => '', // only with catalog
+    'isCatalog' => false,
+    'simplified' => false,
+])
 
 @if(!$simplified)
     <x-web.header.hero
-            :title="'Activités 2026'"
-            :background-image="asset($randomImage)"
+        :title="$title"
+        :image-url="$imageUrl"
+        :image-author="$imageAuthor"
+        :is-catalog="$isCatalog"
     />
 @endif
-<x-web.header.nav :links="$navigationLinks" :simplified="$simplified"/>
+<x-web.header.nav
+    :links="$navigationLinks"
+    :is-catalog="$isCatalog"
+    :simplified="$simplified"
+/>

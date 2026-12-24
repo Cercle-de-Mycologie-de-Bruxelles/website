@@ -12,12 +12,11 @@
     <link rel="preload" as="image" href="/images/parasites/P.%20albescens.jpg">
 @endpushonce
 
+@section('headerImageUrl', asset('/images/parasites/P. albescens.jpg'))
+
 @section('main-content')
     <article>
         <header>
-            <div id="title-wrapper">
-                <h2 class="title">Les champignons parasites des plantes</h2>
-            </div>
             <div id="article-infos">
                 Par Arthur Vanderweyen &ndash; (dernière mise à jour en février&nbsp;2020)
             </div>

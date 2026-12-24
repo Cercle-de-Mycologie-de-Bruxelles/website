@@ -8,10 +8,11 @@
     <link rel="stylesheet" href="/assets/publications/publications.css">
 @endpushonce
 
+@section('headerImageUrl', asset('/images/hero/publications.webp'))
+
 @section('main-content')
     <header>
         <div>
-            <h2>Notre Revue</h2>
             <div class="text-wrapper">
                 <p>
                     La <i>Revue du Cercle de Mycologie de Bruxelles</i> a été publiée annuellement, de 2001 à 2010.

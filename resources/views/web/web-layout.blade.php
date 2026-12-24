@@ -39,7 +39,12 @@
     <x-web.cookie-banner/>
 @endif
 
-<x-web.header/>
+<x-web.header
+    :title="View::getSection('headerTitle', View::getSection('title', ''))"
+    :image-url="View::getSection('headerImageUrl', '')"
+    :image-author="View::getSection('headerImageAuthor', '')"
+    :is-catalog="View::getSection('isCatalog', false)"
+/>
 
 <main>
     @yield('main-content')

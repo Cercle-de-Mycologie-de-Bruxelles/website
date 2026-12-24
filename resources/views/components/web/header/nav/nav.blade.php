@@ -1,4 +1,8 @@
-@props(['links' => [], 'simplified' => false])
+@props([
+    'links' => [],
+    'isCatalog' => false,
+    'simplified' => false
+])
 
 <nav class="navbar" id="main-navbar">
     <div class="navbar__content app-shell">

@@ -1,19 +1,21 @@
 @extends('web.web-layout')
 
-@section('title', 'Historique des excursions')
+@section('title', 'Historique des relevés')
 
-@section('description', 'Retrouvez les comptes-rendus des excursions réalisées de 2009 à nos jours.')
+@section('description', 'Retrouvez les relevés des excursions organisées par le Cercle de Mycologie de Bruxelles depuis 2009')
 
 @pushonce('styles')
     <link rel="stylesheet" href="/assets/common/css/calendar.css">
     <link rel="stylesheet" href="/assets/excursions/history.css">
 @endpushonce
 
+@section('headerImageUrl', asset('images/hero/survey.webp'))
+
 @section('main-content')
     <div id="nav-container">
         <nav>
             <div id="list-head">
-                Historique des excursions
+                Historique des relevés
             </div>
             <ul id="foray-list">
                 <li>

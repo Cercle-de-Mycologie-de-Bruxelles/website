@@ -14,13 +14,11 @@
     <link rel="preload" as="image" href="/images/excursions/ViroinvalGr03.JPG">
 @endpushonce
 
+@section('headerTitle', 'Activités')
+@section('headerImageUrl', asset('/images/hero/activities.webp'))
+
 @section('main-content')
     <header>
-        <div class="title-wrapper">
-            <div class="title-container">
-                <div class="title">Activités à venir</div>
-            </div>
-        </div>
         <div class="description-wrapper">
             <div class="description-container">
                 <p>
