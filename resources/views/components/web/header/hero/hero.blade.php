@@ -22,8 +22,6 @@
                 </figcaption>
             @endif
         </figure>
-    @else
-        <div class="hero__background hero__background--placeholder"></div>
     @endif
     @if(!$isCatalog)
         <div class="hero__overlay" aria-hidden="true"></div>
